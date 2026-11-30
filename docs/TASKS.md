@@ -3,8 +3,9 @@
 ## Phase 0 — Decisions and setup
 
 - [x] Set target storefront coverage to worldwide with market-specific local pricing.
-- [ ] Define country/region market groups, supported currencies, tax treatment, and shipping coverage.
-- [ ] Confirm Stripe or Razorpay availability for the business entity.
+- [x] Define proposed country/region market groups and supported currencies. (See `MARKET-STRATEGY.md`; draft markets stay inactive until local price, tax, and shipping configuration is approved.)
+- [x] Select Stripe hosted Checkout as the implementation default. (The integration, signature-verified webhooks, idempotency, and refund flow are implemented; business-entity eligibility and live account activation remain launch gates.)
+- [ ] Approve country/region coverage, tax treatment, and shipping coverage using the merchant entity's registrations and carrier rates.
 - [x] Create a separate `byphixel-commerce` app or monorepo workspace.
 - [x] Add the supplied `logo.webp` to the brand assets. (1080×500 WebP with alpha, aspect ratio preserved.)
 - [ ] Confirm the supplied logo's usage rights before public launch.
