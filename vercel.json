@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "^/api/(?:auth(?:/.*)?|cart(?:/.*)?|checkout|account(?:/.*)?|admin(?:/.*)?)$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i)(curl|wget|python-requests|httpx|go-http-client)"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "challenge"
+      }
+    }
+  ]
+}

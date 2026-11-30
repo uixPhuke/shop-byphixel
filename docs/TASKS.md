@@ -58,7 +58,7 @@
 
 ## Phase 5 — Security and performance
 
-- [ ] Configure Vercel WAF rules for auth, cart, checkout, and webhook paths.
+- [ ] Configure Vercel WAF rate rules for auth, cart, checkout, and webhook paths. (A code-defined challenge rule protects commerce/admin paths from common command-line clients; provider-compatible webhook rate treatment remains in Vercel settings.)
 - [x] Add Redis rate limits per IP, cart session, account, and route.
 - [ ] Configure bot and abuse monitoring. (Structured rate-limit events are logged; Vercel bot controls and production alert routing require environment setup.)
 - [x] Add CSRF protection for state-changing browser requests.

@@ -16,7 +16,9 @@ Configure the Stripe endpoint as `POST /api/webhooks/stripe` for `checkout.sessi
 
 ## Vercel WAF and rate limits
 
-Configure Vercel Firewall rules in each environment (WAF policies are account/project settings and are not safely provisioned by this repository):
+The repository's `vercel.json` challenges common command-line HTTP clients on commerce and admin API paths. Vercel supports `challenge` and `deny` actions in this config; rate limiting and dashboard observability still need account/project setup. Review false positives in preview before production. Vercel documents code-defined WAF custom rules in `vercel.json` and their supported actions in its [custom rules guide](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules).
+
+Configure Vercel Firewall rate rules and monitoring in each environment:
 
 - Apply managed bot protection and rate limits to `/api/auth/*`, `/api/cart`, `/api/cart/discount`, `/api/checkout`, and `/api/account/*`.
 - Apply strict rate limits to `/api/admin/*`; require the application staff role for every admin operation.
