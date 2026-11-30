@@ -4,24 +4,27 @@ import { getDb } from '@/db';
 import { categories, inventoryItems, markets, productCategories, productMedia, productVariantPrices, productVariants, products } from '@/db/schema';
 
 export type CatalogSort = 'newest' | 'title' | 'price-asc' | 'price-desc';
+export type CatalogProductType = 'apparel' | 'poster' | 'accessory' | 'digital';
 
 export type CatalogQuery = {
   marketId: string | null;
   currency: string | null;
   search?: string;
   category?: string;
+  type?: CatalogProductType;
   sort?: CatalogSort;
   page?: number;
   pageSize?: number;
 };
 
-function publicProductFilters(search?: string, category?: string): SQL[] {
+function publicProductFilters(search?: string, category?: string, type?: CatalogProductType): SQL[] {
   const filters: SQL[] = [
     eq(products.status, 'active'),
     isNull(products.deletedAt),
     lte(products.publishedAt, new Date()),
   ];
   if (search) filters.push(ilike(products.title, `%${search.replace(/[\\%_]/g, '\\$&')}%`));
+  if (type) filters.push(eq(products.productType, type));
   if (category) {
     filters.push(exists(
       getDb().select({ productId: productCategories.productId })
@@ -58,7 +61,7 @@ export async function getCatalogPage(query: CatalogQuery) {
   const page = Math.max(query.page ?? 1, 1);
   if (!process.env.DATABASE_URL) return { items: [], total: 0, page, pageSize };
   const db = getDb();
-  const filters = publicProductFilters(query.search, query.category);
+  const filters = publicProductFilters(query.search, query.category, query.type);
   const [countRow] = await db.select({ total: countDistinct(products.id) }).from(products).where(and(...filters));
   const priceMinor = priceExpression(query.marketId);
   const sort = query.sort ?? 'newest';

@@ -53,6 +53,33 @@ button, input { font: inherit; }
 .pixel-label { font-family: var(--font-geist-pixel-square), monospace; letter-spacing: 0.06em; }
 .serif-display { font-family: var(--font-geist-serif), Georgia, serif; }
 
+.pixel-art-panel {
+  background-color: var(--olive);
+  background-image: linear-gradient(rgb(192 245 61 / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(192 245 61 / 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.pixel-art-sun {
+  position: absolute;
+  width: min(72%, 330px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  background: var(--lime);
+  clip-path: polygon(34% 0,66% 0,66% 8%,82% 8%,82% 18%,92% 18%,92% 34%,100% 34%,100% 66%,92% 66%,92% 82%,82% 82%,82% 92%,66% 92%,66% 100%,34% 100%,34% 92%,18% 92%,18% 82%,8% 82%,8% 66%,0 66%,0 34%,8% 34%,8% 18%,18% 18%,18% 8%,34% 8%);
+  box-shadow: 0 0 60px rgb(192 245 61 / 0.12);
+}
+.pixel-art-step {
+  width: 84px;
+  height: 84px;
+  background: var(--ink);
+  box-shadow: -18px 18px 0 0 var(--ink), -36px 36px 0 0 var(--ink), 18px -18px 0 0 var(--ink), 36px -36px 0 0 var(--ink);
+}
+.pixel-mark {
+  background-image: linear-gradient(90deg, var(--lime) 50%, transparent 50%);
+  background-size: 10px 10px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .entrance { animation: entrance 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   @keyframes entrance { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

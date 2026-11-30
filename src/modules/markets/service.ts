@@ -42,7 +42,8 @@ export async function getMarketByCode(code: string) {
 export async function getSelectedMarket() {
   const cookieStore = await cookies();
   const marketCode = cookieStore.get(marketCookieName)?.value;
-  return marketCode ? getMarketByCode(marketCode) : null;
+  const selected = marketCode ? await getMarketByCode(marketCode) : null;
+  return selected ?? getMarketByCode(indiaLaunchMarket.code);
 }
 
 export async function getSuggestedMarket() {

@@ -94,6 +94,7 @@ export async function getCartSnapshot() {
     availableQuantity: inventoryItems.availableQuantity,
     productTitle: products.title,
     productSlug: products.slug,
+    heroImage: sql<string | null>`(select pm.cloudinary_public_id from product_media pm where pm.product_id = ${products.id} order by case when pm.role = 'hero' then 0 else 1 end, pm.sort_order asc limit 1)`,
   }).from(cartItems)
     .innerJoin(productVariants, eq(productVariants.id, cartItems.variantId))
     .innerJoin(products, eq(products.id, productVariants.productId))
