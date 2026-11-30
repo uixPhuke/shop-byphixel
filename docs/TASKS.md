@@ -70,7 +70,7 @@
 
 ## Phase 6 — Launch
 
-- [ ] Run accessibility audit.
+- [ ] Run full rendered accessibility audit. (Palette contrast regression tests and a narrow-view keyboard skip-link check pass; the axe/screen-reader review still requires a populated preview.)
 - [ ] Run mobile checkout test on real devices.
 - [ ] Test payment success, failure, cancellation, refund, and duplicate webhook cases.
 - [ ] Verify shipping, tax, legal pages, receipts, and support email.

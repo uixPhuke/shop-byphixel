@@ -4,7 +4,7 @@ Use a preview environment with test credentials. Never use production for paymen
 
 ## Accessibility review
 
-Repository baseline: semantic `main`, heading hierarchy, connected form labels, descriptive product media text, visible focus treatment, reduced-motion styles, and a keyboard skip link are implemented. The UI should still receive a rendered WCAG 2.2 AA audit before launch; source review and automated checks do not replace keyboard and assistive-technology testing.
+Repository baseline: semantic `main`, heading hierarchy, connected form labels, descriptive product media text, visible focus treatment, reduced-motion styles, a keyboard skip link, and a custom accessible 404 page are implemented. Palette contrast tests cover primary text colors on ink/olive backgrounds, and the sign-in page's skip-link keyboard flow was checked in a narrow browser view. The UI should still receive a rendered WCAG 2.2 AA audit before launch; source review and automated checks do not replace keyboard and assistive-technology testing.
 
 Preview audit:
 

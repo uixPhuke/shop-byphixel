@@ -1,0 +1,10 @@
+import Link from 'next/link';
+
+export default function NotFoundPage() {
+  return <main id="main-content" tabIndex={-1} className="pixel-grid flex min-h-screen flex-col items-center justify-center bg-ink px-6 text-center text-ivory">
+    <p className="pixel-label mb-5 text-[10px] uppercase text-lime">Byphixel / 404</p>
+    <h1 className="serif-display text-5xl md:text-7xl">This piece is elsewhere.</h1>
+    <p className="mt-5 max-w-md text-sm leading-6 text-muted">The page may have moved, or the link may be incomplete.</p>
+    <Link href="/" className="mt-8 border border-lime px-5 py-3 text-xs uppercase text-lime hover:bg-lime hover:text-ink">Return to the studio</Link>
+  </main>;
+}
