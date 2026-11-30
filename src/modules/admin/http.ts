@@ -2,9 +2,11 @@ import 'server-only';
 import { NextResponse, type NextRequest } from 'next/server';
 import { hasSameOrigin } from '@/lib/security/origin';
 import { getStaffAccess, type StaffAccess } from './access';
+import { enforceRateLimit, requestRateKey } from '@/lib/security/rate-limit';
 
 export async function authorizeStaffRequest(request: NextRequest, requiredRole: 'staff' | 'admin' = 'staff') {
   if (!hasSameOrigin(request)) return { response: new NextResponse('Forbidden', { status: 403 }) } as const;
+  if (!await enforceRateLimit(requestRateKey(request, 'admin-api'), 120, 60)) return { response: NextResponse.json({ error: 'Too many administrative requests.' }, { status: 429 }) } as const;
   let access: StaffAccess | null;
   try {
     access = await getStaffAccess();

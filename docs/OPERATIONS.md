@@ -1,0 +1,64 @@
+# Operations and launch runbook
+
+This repository contains the application and deployable worker code. Do not activate a market until payment, tax, shipping, customer support, and data-retention policies have been reviewed for the countries in that market.
+
+## Environment separation
+
+Create independent Supabase projects, Cloudinary credentials, Upstash databases, Stripe keys/webhook endpoints, Resend sending domains, Sentry projects, and Vercel environments for development, preview, and production. Keep every secret in the relevant platform's encrypted environment settings. Never use production customer data or credentials in preview.
+
+Required server variables are listed in `.env.example`. `NEXT_PUBLIC_*` values are public by design. `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, Cloudinary API credentials, Upstash tokens, `REDIS_URL`, Resend keys, and `SENTRY_DSN` must stay server-side.
+
+## Persistent worker
+
+Run the BullMQ worker as a separate persistent Node service, such as a Render background worker. Use `pnpm install --frozen-lockfile` for the build and `pnpm worker` to start it. Configure `DATABASE_URL`, `REDIS_URL`, `STRIPE_SECRET_KEY`, `RESEND_API_KEY`, and `EMAIL_FROM`. Set Redis `maxmemory-policy` to `noeviction`, enable TLS, and monitor the worker process and BullMQ failed jobs. The application writes durable events to `outbox_events`; the worker scans and queues them, retries with backoff, and marks repeated failures for manual review using `dead_lettered_at`.
+
+Configure the Stripe endpoint as `POST /api/webhooks/stripe` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, `checkout.session.async_payment_failed`, and `refund.updated`. Copy the endpoint's signing secret only to `STRIPE_WEBHOOK_SECRET`. The success redirect is informational; signed webhook processing remains authoritative.
+
+## Vercel WAF and rate limits
+
+Configure Vercel Firewall rules in each environment (WAF policies are account/project settings and are not safely provisioned by this repository):
+
+- Apply managed bot protection and rate limits to `/api/auth/*`, `/api/cart`, `/api/cart/discount`, `/api/checkout`, and `/api/account/*`.
+- Apply strict rate limits to `/api/admin/*`; require the application staff role for every admin operation.
+- Allow Stripe webhook traffic to `/api/webhooks/stripe` while retaining application signature verification and a generous provider-compatible request limit.
+- Set a small request body limit on JSON APIs, and a separate limit suitable for Stripe's signed webhook payloads.
+- Monitor blocked requests and tune rules in preview before production.
+
+The application also uses atomic Upstash Redis rate limits. Production authentication, cart, checkout, and admin requests fail closed when those credentials are missing.
+
+## Database backup and restore
+
+Use Supabase's scheduled backups or point-in-time recovery for production. Restrict backup access and retention to the data-retention policy for customer addresses and orders. Verify backup completion daily.
+
+For an operator-managed logical backup, run from a trusted machine with the environment's protected `DATABASE_URL`:
+
+```sh
+pg_dump --format=custom --no-owner --no-acl "$DATABASE_URL" --file="byphixel-$(date -u +%Y%m%dT%H%M%SZ).dump"
+pg_restore --list byphixel-YYYYMMDDTHHMMSSZ.dump
+```
+
+Restore only into a separate, access-controlled recovery project first:
+
+```sh
+pg_restore --no-owner --no-acl --clean --if-exists --dbname="$RECOVERY_DATABASE_URL" byphixel-YYYYMMDDTHHMMSSZ.dump
+```
+
+After restoring, verify migration history, staff roles, product and market counts, order totals, and a read-only storefront query. Record the restore duration and any missing secrets in the incident log. Do not test a restore against production.
+
+## Release and rollback
+
+1. Review the focused local commit and migration SQL.
+2. Deploy to preview with preview-only services and run the preview checkout/provider test mode.
+3. Apply Drizzle migrations as a controlled release step with `pnpm db:migrate`; never use `drizzle-kit push` in deployed environments.
+4. Verify storefront, auth, product image transformations, worker health, webhooks, email, Sentry events, and WAF counters.
+5. Promote to production only after payment settlement, tax, shipping, privacy, refund, and support procedures are confirmed.
+6. For a bad application release, roll back the Vercel deployment. For a data migration, use a forward corrective migration; restore a database backup only under the incident lead's direction after assessing writes since the backup.
+
+## Current launch gates
+
+- Confirm the business entity can accept Stripe payments in its country; choose another supported hosted provider if needed.
+- Define each market's country list, currency, tax basis/treatment, tax registration, shipping/carrier coverage, delivery estimates, returns, and customs policy.
+- Configure and test real development/production service accounts, credentials, WAF rules, backup schedules, and alerts.
+- Provide approved privacy, terms, shipping, and returns content plus the customer support address.
+- Complete test-mode payment success, failure, cancellation, expiration, refund, duplicate webhook, and inventory contention drills.
+- Confirm legal logo/license provenance and the final store domain.

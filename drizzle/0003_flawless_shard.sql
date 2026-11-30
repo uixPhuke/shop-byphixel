@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "checkout_expires_at" timestamp with time zone NOT NULL;

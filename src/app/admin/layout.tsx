@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import type { Route } from 'next';
 import { requireStaffPage } from '@/modules/admin/access';
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
@@ -14,6 +15,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           </div>
           <nav aria-label="Admin navigation" className="flex gap-5 text-sm">
             <Link href="/admin/products" className="hover:text-lime focus-visible:text-lime">Products</Link>
+            <Link href={'/admin/orders' as Route} className="hover:text-lime focus-visible:text-lime">Orders</Link>
+            <Link href={'/admin/inventory' as Route} className="hover:text-lime focus-visible:text-lime">Inventory</Link>
+            {staff.role === 'admin' && <Link href={'/admin/shipping' as Route} className="hover:text-lime focus-visible:text-lime">Shipping & tax</Link>}
             {staff.role === 'admin' && <Link href="/admin/markets" className="hover:text-lime focus-visible:text-lime">Markets</Link>}
             <Link href="/" className="text-muted hover:text-lime focus-visible:text-lime">Storefront ↗</Link>
           </nav>

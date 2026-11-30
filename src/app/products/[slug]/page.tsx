@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
 import { StoreHeader } from '@/components/store-header';
+import { AddToCart } from '@/components/add-to-cart';
 import { cloudinaryImageUrl } from '@/lib/cloudinary-url';
 import { getPublicProduct } from '@/modules/catalog/repository';
 import { getSelectedMarket } from '@/modules/markets/service';
@@ -45,7 +46,8 @@ export default async function ProductPage({ params }: Props) {
           <div className="prose prose-invert max-w-none py-6 text-sm leading-7 text-muted">{product.description.split('\n').filter(Boolean).map((paragraph, index) => <p key={index} className="mb-4">{paragraph}</p>)}</div>
           <div className="space-y-3 border-y border-line py-5">{product.variants.map((variant) => <div key={variant.id} className="flex items-center justify-between gap-4 border border-line px-4 py-3"><div><p className="text-sm">{variant.title}</p>{Object.entries(variant.optionValues).length > 0 && <p className="mt-1 font-mono text-[10px] text-muted">{Object.entries(variant.optionValues).map(([name, value]) => `${name}: ${value}`).join(' · ')}</p>}</div><div className="text-right"><p className="text-sm">{formatMoneyMinor(variant.priceMinor, variant.currency)}</p><p className={`mt-1 text-[10px] uppercase ${variant.availableQuantity ? 'text-lime' : 'text-muted'}`}>{variant.availableQuantity ? 'In stock' : 'Currently unavailable'}</p></div></div>)}</div>
           <p className="mt-5 text-xs leading-5 text-muted">A considered object from the byphixel studio. Shipping and taxes are calculated for your region at checkout.</p>
-          <Link href="/shop" className="mt-7 inline-flex border border-lime px-5 py-3 text-xs uppercase tracking-wide text-lime hover:bg-lime hover:text-ink">Continue exploring</Link>
+          <AddToCart variants={product.variants.map((variant) => ({ id: variant.id, sku: variant.sku, title: variant.title, optionValues: variant.optionValues, priceMinor: variant.priceMinor, currency: variant.currency, availableQuantity: variant.availableQuantity }))} />
+          <Link href="/shop" className="mt-5 inline-flex border-b border-line pb-1 text-xs text-muted hover:text-lime">Continue exploring</Link>
         </section></div></div>
   </main>;
 }

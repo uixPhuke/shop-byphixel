@@ -1,0 +1,17 @@
+'use client';
+
+import { useState, type FormEvent } from 'react';
+type Address = { id: string; name: string; line1: string; line2: string; city: string; region: string; postalCode: string; country: string; isDefault: boolean };
+export function CustomerAddresses({ addresses }: { addresses: Address[] }) {
+  const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError('');
+    const form = new FormData(event.currentTarget);
+    const data = Object.fromEntries(form.entries());
+    try { const response = await fetch('/api/account/addresses', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, isDefault: form.get('isDefault') === 'on' }) }); const result = await response.json() as { error?: string }; if (!response.ok) throw new Error(result.error ?? 'Address could not be saved.'); window.location.reload(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : 'Address could not be saved.'); }
+    finally { setBusy(false); }
+  }
+  async function remove(id: string) { setBusy(true); setError(''); try { const response = await fetch(`/api/account/addresses?id=${encodeURIComponent(id)}`, { method: 'DELETE' }); const result = await response.json() as { error?: string }; if (!response.ok) throw new Error(result.error ?? 'Address could not be removed.'); window.location.reload(); } catch (caught) { setError(caught instanceof Error ? caught.message : 'Address could not be removed.'); } finally { setBusy(false); } }
+  return <div className="grid gap-8 lg:grid-cols-2">{error && <p role="alert" className="text-xs text-danger lg:col-span-2">{error}</p>}<section><h2 className="mb-4 text-lg">Saved addresses</h2><div className="space-y-3">{addresses.map((address) => <article key={address.id} className="flex justify-between gap-3 border border-line p-4"><p className="text-xs leading-6 text-muted">{address.isDefault && <span className="mb-1 block font-mono text-[10px] uppercase text-lime">Default</span>}{address.name}<br />{address.line1}{address.line2 && <><br />{address.line2}</>}<br />{address.city}, {address.region} {address.postalCode}<br />{address.country}</p><button disabled={busy} onClick={() => void remove(address.id)} className="h-fit text-xs text-muted underline hover:text-danger">Remove</button></article>)}{!addresses.length && <p className="border border-line p-5 text-xs text-muted">No saved addresses yet.</p>}</div></section><form onSubmit={(event) => void save(event)} className="space-y-3 border border-line p-5"><h2 className="mb-2 text-lg">Add address</h2>{[['Name','name'],['Address','line1'],['Address line 2','line2'],['City','city'],['Region / state','region'],['Postal code','postalCode'],['Country code','country']].map(([label,name]) => <label key={name} className="block text-xs text-muted">{label}<input name={name} required={name !== 'line2'} maxLength={name === 'line1' || name === 'line2' ? 180 : 160} className="mt-1 w-full border border-line bg-olive px-3 py-3 text-sm text-ivory" /></label>)}<label className="flex items-center gap-2 text-xs text-muted"><input type="checkbox" name="isDefault" /> Make default</label><button disabled={busy} className="bg-lime px-4 py-3 text-xs font-semibold text-ink">{busy ? 'Saving…' : 'Save address'}</button></form></div>;
+}

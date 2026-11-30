@@ -2,11 +2,13 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { appUrl, hasSameOrigin } from '@/lib/security/origin';
 import { createSupabaseRouteClient } from '@/lib/supabase/route';
 import { emailAuthSchema, safeReturnPath } from '@/lib/validation/auth';
+import { enforceRateLimit, requestRateKey } from '@/lib/security/rate-limit';
 
 export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   if (!hasSameOrigin(request)) return new NextResponse('Forbidden', { status: 403 });
+  if (!await enforceRateLimit(requestRateKey(request, 'auth-email'), 8, 900)) return NextResponse.redirect(appUrl('/sign-in?message=try-later'), 303);
 
   const form = await request.formData();
   const parsed = emailAuthSchema.safeParse({

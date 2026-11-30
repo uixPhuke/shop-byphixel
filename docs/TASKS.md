@@ -35,37 +35,37 @@
 
 ## Phase 3 — Cart and checkout
 
-- [ ] Build guest cart with secure session token.
-- [ ] Add signed-in cart merge behavior.
-- [ ] Validate prices and stock on every cart mutation.
-- [ ] Add transactional stock reservation.
-- [ ] Create hosted Stripe/Razorpay checkout sessions server-side.
-- [ ] Verify signed payment webhooks.
-- [ ] Add webhook idempotency table.
-- [ ] Create immutable order and order-item snapshots.
+- [x] Build guest cart with secure session token.
+- [x] Add signed-in cart merge behavior.
+- [x] Validate prices and stock on every cart mutation.
+- [x] Add transactional stock reservation.
+- [x] Create hosted Stripe checkout sessions server-side.
+- [x] Verify signed payment webhooks.
+- [x] Add webhook idempotency table.
+- [x] Create immutable order and order-item snapshots.
 
 ## Phase 4 — Operations
 
-- [ ] Add BullMQ queues and persistent worker service.
-- [ ] Add order-confirmation email.
-- [ ] Add shipping and refund email flows.
-- [ ] Add admin order list and status transitions.
-- [ ] Add inventory adjustment and movement history.
-- [ ] Add refunds and cancellation rules.
-- [ ] Add discount codes and campaign windows.
-- [ ] Add shipping zones and delivery estimates.
+- [x] Add BullMQ queues and persistent worker service.
+- [x] Add order-confirmation email.
+- [x] Add shipping and refund email flows.
+- [x] Add admin order list and status transitions.
+- [x] Add inventory adjustment and movement history.
+- [x] Add refunds and cancellation rules.
+- [x] Add discount codes and campaign windows.
+- [x] Add shipping zones and delivery estimates.
 
 ## Phase 5 — Security and performance
 
 - [ ] Configure Vercel WAF rules for auth, cart, checkout, and webhook paths.
-- [ ] Add Redis rate limits per IP, session, account, and route.
+- [ ] Add Redis rate limits per IP, session, account, and route. (IP and route buckets are implemented; session/account buckets remain.)
 - [ ] Add bot and abuse monitoring.
-- [ ] Add CSRF protection for state-changing browser requests.
+- [x] Add CSRF protection for state-changing browser requests.
 - [ ] Add authorization tests for every admin route.
 - [ ] Add database backups and restore test.
 - [ ] Add load test for product pages and checkout creation.
 - [ ] Add concurrency tests for limited inventory.
-- [ ] Add dependency and secret scanning in CI.
+- [x] Add dependency and secret scanning in CI.
 
 ## Phase 6 — Launch
 

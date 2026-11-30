@@ -10,7 +10,7 @@ Foundation for the byphixel store, built as a Next.js App Router modular monolit
 
 Email/password and Google OAuth sessions are created and managed by server route handlers with secure, HTTP-only cookies. Configure Google as an OAuth provider in the Supabase dashboard. In Google Cloud, the authorized redirect URI is the callback URL shown by Supabase; in Supabase Auth, allow `http://localhost:3000/auth/callback` as a redirect URL. Set `NEXT_PUBLIC_APP_URL` separately for local, preview, and production deployments. Email confirmation behavior is configured in Supabase Auth.
 
-`DATABASE_URL` is server-only. Generate migrations with `pnpm db:generate` and apply them with `pnpm db:migrate`; do not use `drizzle-kit push` for deployed environments. Product prices are entered as fixed amounts per active market in that market's currency. Vercel's country header suggests a matching active market; shoppers explicitly choose the market before its local prices are shown. No live exchange-rate conversion is applied.
+`DATABASE_URL` is server-only. Generate migrations with `pnpm db:generate` and apply them with `pnpm db:migrate`; do not use `drizzle-kit push` for deployed environments. Product prices are entered as fixed amounts per active market in that market's currency. Vercel's country header suggests a matching active market; shoppers explicitly choose the market before its local prices are shown. No live exchange-rate conversion is applied. Configure each market's supported countries, currency, product prices, tax treatment, and shipping zones before enabling it.
 
 To grant the first administrator, create the user through Supabase Auth, then insert the returned user UUID using the SQL editor on the development database:
 
@@ -32,4 +32,4 @@ Repeat through the separately managed production database only after deployment 
 
 - Only Supabase project URL and publishable/anonymous key are exposed to the app. Never add a Supabase service-role or secret key to `NEXT_PUBLIC_*`.
 - Payment details are delegated to a hosted provider; this app does not collect card numbers or CVV.
-- OAuth and sign-out use same-origin checks and Supabase's PKCE flow. Rate limiting, WAF rules, payment flows, and broader commerce operations are scheduled for later phases. Product, market, and media edits are recorded in the admin audit table.
+- OAuth, cart, checkout, saved-address changes, and admin mutations use same-origin checks; Supabase OAuth uses PKCE. Upstash rate limits are enforced in application routes, while Vercel WAF still requires project-level setup. Hosted Stripe checkout keeps payment details off this application. Review [the operations runbook](docs/OPERATIONS.md) and remaining launch gates in `docs/TASKS.md` before enabling sales.
