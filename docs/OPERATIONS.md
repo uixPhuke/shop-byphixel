@@ -30,17 +30,16 @@ The application also uses atomic Upstash Redis rate limits keyed by IP and, wher
 
 Use Supabase's scheduled backups or point-in-time recovery for production. Restrict backup access and retention to the data-retention policy for customer addresses and orders. Verify backup completion daily.
 
-For an operator-managed logical backup, run from a trusted machine with the environment's protected `DATABASE_URL`:
+For an operator-managed logical backup, run from a trusted machine with the environment's protected `DATABASE_URL`. The scripts set restrictive file permissions, verify the archive index, and require a separate recovery endpoint before a restore:
 
 ```sh
-pg_dump --format=custom --no-owner --no-acl "$DATABASE_URL" --file="byphixel-$(date -u +%Y%m%dT%H%M%SZ).dump"
-pg_restore --list byphixel-YYYYMMDDTHHMMSSZ.dump
+./scripts/db/backup.sh
 ```
 
 Restore only into a separate, access-controlled recovery project first:
 
 ```sh
-pg_restore --no-owner --no-acl --clean --if-exists --dbname="$RECOVERY_DATABASE_URL" byphixel-YYYYMMDDTHHMMSSZ.dump
+RECOVERY_RESTORE_ACK=restore-to-isolated-recovery-database ./scripts/db/restore-to-recovery.sh byphixel-YYYYMMDDTHHMMSSZ.dump
 ```
 
 After restoring, verify migration history, staff roles, product and market counts, order totals, and a read-only storefront query. Record the restore duration and any missing secrets in the incident log. Do not test a restore against production.

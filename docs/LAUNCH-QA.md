@@ -53,6 +53,8 @@ Create a disposable test market/product with one or two units of stock. Configur
 - [ ] Run migration, storefront, auth, checkout, webhook, worker, monitoring, and rollback checks in preview.
 - [ ] Set `CHECKOUT_ENABLED=true` only after the release owner signs all gates above.
 
+Preview load scripts live in `scripts/k6/`. They reject non-HTTPS `vercel.app` base URLs. Install k6 locally, then run `k6 run -e BASE_URL=https://<preview>.vercel.app scripts/k6/storefront.js` with the rate and duration appropriate for the preview. Run checkout creation only with `CHECKOUT_ENABLED=true` in an isolated preview using one distinct disposable cart per virtual user (`CART_COOKIES`) and preview-only Stripe/Resend services: `k6 run -e BASE_URL=https://<preview>.vercel.app -e CART_COOKIES=<cart-cookie-1>,<cart-cookie-2> -e VUS=2 scripts/k6/checkout-create.js`. These scripts were not run without a configured preview.
+
 ## Release record
 
 | Field | Value |

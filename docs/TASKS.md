@@ -60,12 +60,12 @@
 
 - [ ] Configure Vercel WAF rules for auth, cart, checkout, and webhook paths.
 - [x] Add Redis rate limits per IP, cart session, account, and route.
-- [ ] Add bot and abuse monitoring.
+- [ ] Configure bot and abuse monitoring. (Structured rate-limit events are logged; Vercel bot controls and production alert routing require environment setup.)
 - [x] Add CSRF protection for state-changing browser requests.
-- [ ] Add authorization tests for every admin route.
-- [ ] Add database backups and restore test.
-- [ ] Add load test for product pages and checkout creation.
-- [ ] Add concurrency tests for limited inventory.
+- [x] Add authorization coverage guard for every admin route and admin-only operation.
+- [ ] Add database backups and restore test. (Safe backup/isolated-restore scripts are provided; execution requires a configured recovery database.)
+- [ ] Run load test for product pages and checkout creation. (Preview-only k6 scripts are provided; a configured Vercel preview is required to execute them.)
+- [x] Add concurrency test for limited inventory reservation.
 - [x] Add dependency and secret scanning in CI.
 
 ## Phase 6 — Launch
