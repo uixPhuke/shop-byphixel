@@ -173,7 +173,7 @@ export function ProductEditor({ product, markets }: { product: EditorProduct | n
 
       <section aria-labelledby="variants-heading">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="pixel-label mb-2 text-[10px] uppercase text-lime">Market prices</p><h2 id="variants-heading" className="text-xl">Variants</h2></div><button type="button" onClick={() => setVariants((current) => [...current, emptyVariant(markets)])} className="border border-line px-3 py-2 text-xs hover:border-lime hover:text-lime">Add variant</button></div>
-        {!markets.length && <p className="mb-4 border border-line px-4 py-3 text-sm text-muted">Create and activate a market before entering a price.</p>}
+        {!markets.length && <p className="mb-4 border border-line px-4 py-3 text-sm text-muted">Create the India market to enter INR prices. Draft market prices remain private until the market is activated.</p>}
         <div className="space-y-5">
           {variants.map((variant, index) => (
             <fieldset key={variant.id ?? index} className="min-w-0 border border-line p-4 md:p-6">

@@ -70,18 +70,18 @@ export function MarketManager({ initialMarkets }: { initialMarkets: Market[] }) 
       </section>
 
       <section className="h-fit border border-line bg-olive/50 p-5 md:p-7">
-        <h2 className="mb-2 text-xl">Add a market</h2>
-        <p className="mb-6 text-xs leading-5 text-muted">Use two-letter ISO country codes, comma separated. A country can belong to only one active market.</p>
+        <h2 className="mb-2 text-xl">India market setup</h2>
+        <p className="mb-6 text-xs leading-5 text-muted">Create the India market as a draft first. Add INR prices and shipping zones, then activate it when launch settings are ready.</p>
         {error && <p role="alert" className="mb-4 border border-danger px-3 py-2 text-sm">{error}</p>}
         {notice && <p role="status" className="mb-4 border border-success px-3 py-2 text-sm">{notice}</p>}
         <form onSubmit={(event) => void submit(event)} className="space-y-4">
-          <label className="block text-xs text-muted">Market name<input name="name" required maxLength={120} placeholder="United States" className="mt-2 w-full border border-line bg-ink px-3 py-3 text-sm text-ivory" /></label>
+          <label className="block text-xs text-muted">Market name<input name="name" required maxLength={120} defaultValue="India" placeholder="India" className="mt-2 w-full border border-line bg-ink px-3 py-3 text-sm text-ivory" /></label>
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-xs text-muted">Code<input name="code" required maxLength={32} placeholder="US" className="mt-2 w-full border border-line bg-ink px-3 py-3 font-mono text-sm uppercase text-ivory" /></label>
-            <label className="block text-xs text-muted">Currency<input name="currency" required maxLength={3} placeholder="USD" className="mt-2 w-full border border-line bg-ink px-3 py-3 font-mono text-sm uppercase text-ivory" /></label>
+            <label className="block text-xs text-muted">Code<input name="code" required maxLength={32} defaultValue="IN" placeholder="IN" className="mt-2 w-full border border-line bg-ink px-3 py-3 font-mono text-sm uppercase text-ivory" /></label>
+            <label className="block text-xs text-muted">Currency<input name="currency" required maxLength={3} defaultValue="INR" placeholder="INR" className="mt-2 w-full border border-line bg-ink px-3 py-3 font-mono text-sm uppercase text-ivory" /></label>
           </div>
-          <label className="block text-xs text-muted">Countries<input name="countries" required placeholder="US" className="mt-2 w-full border border-line bg-ink px-3 py-3 font-mono text-sm uppercase text-ivory" /></label>
-          <label className="block text-xs text-muted">Initial status<select name="status" defaultValue="active" className="mt-2 w-full border border-line bg-ink px-3 py-3 text-sm text-ivory"><option value="draft">Draft</option><option value="active">Active</option><option value="disabled">Disabled</option></select></label>
+          <label className="block text-xs text-muted">Country<input name="countries" required defaultValue="IN" placeholder="IN" className="mt-2 w-full border border-line bg-ink px-3 py-3 font-mono text-sm uppercase text-ivory" /></label>
+          <label className="block text-xs text-muted">Initial status<select name="status" defaultValue="draft" className="mt-2 w-full border border-line bg-ink px-3 py-3 text-sm text-ivory"><option value="draft">Draft</option><option value="disabled">Disabled</option></select></label>
           <button disabled={saving} className="w-full bg-lime px-4 py-3 text-sm font-semibold text-ink disabled:opacity-60">{saving ? 'Saving…' : 'Create market'}</button>
         </form>
       </section>

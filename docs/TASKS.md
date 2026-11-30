@@ -2,7 +2,8 @@
 
 ## Phase 0 — Decisions and setup
 
-- [x] Set the initial storefront scope to India only, with future international expansion supported by the market model.
+- [x] Set and enforce the initial storefront scope as India only (`IN` / INR); future international expansion remains supported by the market model.
+- [x] Keep the India market draft while prices are prepared; require complete active variant INR prices and an active India shipping zone before activation.
 - [x] Define the initial India market as `IN` / INR. (See `MARKET-STRATEGY.md`; it stays draft until product prices, tax, shipping, and payment are configured.)
 - [x] Select Stripe hosted Checkout as the implementation default. (The integration, signature-verified webhooks, idempotency, and refund flow are implemented; business-entity eligibility and live account activation remain launch gates.)
 - [ ] Approve India delivery coverage, tax treatment, and shipping rates using the merchant entity's registrations and carrier rates.

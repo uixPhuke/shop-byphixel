@@ -1,7 +1,8 @@
 import 'server-only';
-import { asc, desc, eq, inArray, isNull } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNull } from 'drizzle-orm';
 import { getDb } from '@/db';
 import { categories, markets, productCategories, productMedia, productVariantPrices, productVariants, products } from '@/db/schema';
+import { indiaLaunchMarket } from '@/modules/markets/policy';
 
 export async function listAdminProducts() {
   if (!process.env.DATABASE_URL) return [];
@@ -33,7 +34,7 @@ export async function getAdminProduct(id: string) {
     db.select({ name: categories.name }).from(productCategories)
       .innerJoin(categories, eq(categories.id, productCategories.categoryId))
       .where(eq(productCategories.productId, id)),
-    db.select().from(markets).where(eq(markets.status, 'active')).orderBy(asc(markets.name)),
+    db.select().from(markets).where(and(eq(markets.code, indiaLaunchMarket.code), eq(markets.currency, indiaLaunchMarket.currency), inArray(markets.status, ['draft', 'active']))).orderBy(asc(markets.name)),
     db.select({ id: productMedia.id, publicId: productMedia.cloudinaryPublicId, altText: productMedia.altText, role: productMedia.role }).from(productMedia).where(eq(productMedia.productId, id)).orderBy(asc(productMedia.sortOrder)),
   ]);
   const prices = variants.length

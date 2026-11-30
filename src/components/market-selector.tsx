@@ -3,7 +3,7 @@ import type { markets } from '@/db/schema';
 type Market = typeof markets.$inferSelect;
 
 export function MarketSelector({ markets: availableMarkets, selected, suggested, returnTo }: { markets: Market[]; selected: Market | null; suggested: Market | null; returnTo: string }) {
-  if (!availableMarkets.length) return <span className="font-mono text-[10px] uppercase tracking-wide text-muted">Markets coming soon</span>;
+  if (!availableMarkets.length) return <span className="font-mono text-[10px] uppercase tracking-wide text-muted">India · INR setup in progress</span>;
 
   return (
     <form action="/api/market" method="post" className="flex items-center gap-2">

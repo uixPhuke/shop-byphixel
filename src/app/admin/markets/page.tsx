@@ -9,9 +9,9 @@ export default async function AdminMarketsPage() {
   const markets = await listAllMarkets();
   return (
     <>
-      <p className="pixel-label mb-3 text-[10px] uppercase text-lime">Configuration / Worldwide</p>
-      <h1 className="mb-2 text-3xl tracking-tight md:text-4xl">Markets &amp; currencies</h1>
-      <p className="mb-8 max-w-2xl text-sm leading-6 text-muted">Set country groups and their currency. Store prices are configured separately for every market; this does not convert prices automatically.</p>
+      <p className="pixel-label mb-3 text-[10px] uppercase text-lime">Configuration / India launch</p>
+      <h1 className="mb-2 text-3xl tracking-tight md:text-4xl">India market · INR</h1>
+      <p className="mb-8 max-w-2xl text-sm leading-6 text-muted">Configure the India market in INR. International market activation is disabled for this launch; product prices are entered directly and never converted automatically.</p>
       <MarketManager initialMarkets={markets.map((market) => ({
         id: market.id,
         code: market.code,

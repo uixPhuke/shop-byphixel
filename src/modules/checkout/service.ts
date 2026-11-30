@@ -9,6 +9,7 @@ import { checkoutSchema } from '@/modules/cart/validation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { stripeRequest } from '@/lib/stripe';
 import { calculateTax } from '@/modules/pricing/tax';
+import { isIndiaLaunchMarket } from '@/modules/markets/policy';
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 const text = (value: unknown) => typeof value === 'string' ? value : '';
@@ -36,7 +37,7 @@ export async function startCheckout(raw: unknown, idempotencyKey: string) {
   const [cart] = await db.select().from(carts).where(and(eq(carts.sessionTokenHash, sessionTokenHash), gt(carts.expiresAt, new Date()))).limit(1);
   if (!cart) throw new Error('Your cart expired. Please add your items again.');
   const [market] = await db.select().from(markets).where(and(eq(markets.id, cart.marketId), eq(markets.status, 'active'))).limit(1);
-  if (!market || market.currency !== cart.currency) throw new Error('Choose an active market before checkout.');
+  if (!market || !isIndiaLaunchMarket(market) || market.currency !== cart.currency) throw new Error('Choose the India market before checkout.');
   const address = { ...parsed.data.shippingAddress, country: parsed.data.shippingAddress.country.toUpperCase(), region: parsed.data.shippingAddress.region.trim().toUpperCase() };
   if (!market.countries.includes(address.country)) throw new Error('The shipping country does not match your selected market. Select the correct market first.');
 

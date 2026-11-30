@@ -6,6 +6,7 @@ import { writeAdminAudit } from '@/modules/admin/audit';
 import { parseMajorToMinor } from '@/modules/pricing/money';
 import type { ProductInput } from './validation';
 import { slugify } from './validation';
+import { isIndiaLaunchMarket } from '@/modules/markets/policy';
 
 type StaffActor = { userId: string };
 
@@ -16,13 +17,14 @@ async function normalizeProductInput(input: ProductInput) {
 
   const requestedMarketIds = [...new Set(input.variants.flatMap((variant) => variant.prices.map((price) => price.marketId)))];
   const activeMarkets = requestedMarketIds.length
-    ? await getDb().select().from(markets).where(and(inArray(markets.id, requestedMarketIds), eq(markets.status, 'active')))
+    ? await getDb().select().from(markets).where(and(inArray(markets.id, requestedMarketIds), inArray(markets.status, ['draft', 'active']), eq(markets.code, 'IN'), eq(markets.currency, 'INR')))
     : [];
-  if (activeMarkets.length !== requestedMarketIds.length) throw new Error('One or more selected markets are unavailable.');
-  const marketById = new Map(activeMarkets.map((market) => [market.id, market]));
+  const launchMarkets = activeMarkets.filter(isIndiaLaunchMarket);
+  if (launchMarkets.length !== requestedMarketIds.length) throw new Error('Only the India market can be priced during this launch.');
+  const marketById = new Map(launchMarkets.map((market) => [market.id, market]));
 
   const variants = input.variants.map((variant) => {
-    if (input.status === 'active' && variant.prices.length === 0) throw new Error(`Add a price for at least one active market to variant ${variant.title}.`);
+    if (input.status === 'active' && variant.prices.length === 0) throw new Error(`Add an INR price for variant ${variant.title}.`);
     const seenMarkets = new Set<string>();
     const prices = variant.prices.map((price) => {
       if (seenMarkets.has(price.marketId)) throw new Error(`Variant ${variant.title} has duplicate prices for a market.`);

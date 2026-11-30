@@ -3,8 +3,8 @@ import { getDb } from '@/db';
 import { markets } from '@/db/schema';
 import { authorizeStaffRequest } from '@/modules/admin/http';
 import { writeAdminAudit } from '@/modules/admin/audit';
-import { listActiveMarkets } from '@/modules/markets/service';
 import { isValidCurrency, marketInputSchema } from '@/modules/markets/validation';
+import { isIndiaLaunchMarket } from '@/modules/markets/policy';
 
 export const runtime = 'nodejs';
 
@@ -18,13 +18,8 @@ export async function POST(request: NextRequest) {
   const parsed = marketInputSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Check the market fields.' }, { status: 400 });
   if (!isValidCurrency(parsed.data.currency)) return NextResponse.json({ error: 'Use a supported ISO currency code.' }, { status: 400 });
-
-  if (parsed.data.status === 'active') {
-    const activeMarkets = await listActiveMarkets();
-    const existingCountries = new Set(activeMarkets.flatMap((market) => market.countries));
-    const overlap = parsed.data.countries.find((country) => existingCountries.has(country));
-    if (overlap) return NextResponse.json({ error: `${overlap} already belongs to an active market.` }, { status: 409 });
-  }
+  if (!isIndiaLaunchMarket(parsed.data)) return NextResponse.json({ error: 'The current launch is India only. Configure the IN market in INR for India.' }, { status: 400 });
+  if (parsed.data.status === 'active') return NextResponse.json({ error: 'Create the India market as a draft, add prices and shipping, then activate it after readiness checks.' }, { status: 409 });
 
   try {
     const created = await getDb().transaction(async (tx) => {

@@ -1,11 +1,12 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, inArray, isNull } from 'drizzle-orm';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '@/db';
-import { markets, productVariantPrices } from '@/db/schema';
+import { markets, productVariantPrices, productVariants, products, shippingZones } from '@/db/schema';
 import { authorizeStaffRequest } from '@/modules/admin/http';
 import { writeAdminAudit } from '@/modules/admin/audit';
 import { listActiveMarkets } from '@/modules/markets/service';
 import { isValidCurrency, marketInputSchema } from '@/modules/markets/validation';
+import { isIndiaLaunchMarket } from '@/modules/markets/policy';
 
 export const runtime = 'nodejs';
 
@@ -19,6 +20,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   const parsed = marketInputSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Check the market fields.' }, { status: 400 });
   if (!isValidCurrency(parsed.data.currency)) return NextResponse.json({ error: 'Use a supported ISO currency code.' }, { status: 400 });
+  if (parsed.data.status === 'active' && !isIndiaLaunchMarket(parsed.data)) return NextResponse.json({ error: 'The current launch is India only. Only the IN market in INR can be activated.' }, { status: 400 });
 
   const [currentMarket] = await getDb().select({ currency: markets.currency }).from(markets).where(eq(markets.id, id)).limit(1);
   if (!currentMarket) return NextResponse.json({ error: 'Market not found.' }, { status: 404 });
@@ -33,6 +35,24 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     const existingCountries = new Set(activeMarkets.filter((market) => market.id !== id).flatMap((market) => market.countries));
     const overlap = parsed.data.countries.find((country) => existingCountries.has(country));
     if (overlap) return NextResponse.json({ error: `${overlap} already belongs to an active market.` }, { status: 409 });
+
+    const db = getDb();
+    const zones = await db.select({ countries: shippingZones.countries, currency: shippingZones.currency, active: shippingZones.active }).from(shippingZones)
+      .where(eq(shippingZones.marketId, id));
+    if (!zones.some((zone) => zone.active && zone.currency === 'INR' && zone.countries.includes('IN'))) {
+      return NextResponse.json({ error: 'Add an active INR shipping zone covering India before activating this market.' }, { status: 409 });
+    }
+
+    const sellableVariants = await db.select({ id: productVariants.id }).from(productVariants)
+      .innerJoin(products, eq(products.id, productVariants.productId))
+      .where(and(eq(productVariants.status, 'active'), eq(products.status, 'active'), isNull(products.deletedAt)));
+    if (!sellableVariants.length) return NextResponse.json({ error: 'Add a published product with an active variant and INR price before activating this market.' }, { status: 409 });
+    const prices = await db.select({ variantId: productVariantPrices.variantId }).from(productVariantPrices)
+      .where(and(eq(productVariantPrices.marketId, id), inArray(productVariantPrices.variantId, sellableVariants.map((variant) => variant.id))));
+    const pricedVariantIds = new Set(prices.map((price) => price.variantId));
+    if (sellableVariants.some((variant) => !pricedVariantIds.has(variant.id))) {
+      return NextResponse.json({ error: 'Add an INR price for every active variant before activating this market.' }, { status: 409 });
+    }
   }
 
   try {
