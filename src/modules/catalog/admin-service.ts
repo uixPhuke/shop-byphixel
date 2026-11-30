@@ -22,6 +22,9 @@ async function normalizeProductInput(input: ProductInput) {
   const launchMarkets = activeMarkets.filter(isIndiaLaunchMarket);
   if (launchMarkets.length !== requestedMarketIds.length) throw new Error('Only the India market can be priced during this launch.');
   const marketById = new Map(launchMarkets.map((market) => [market.id, market]));
+  const activeIndiaMarkets = (await getDb().select().from(markets)
+    .where(and(eq(markets.code, 'IN'), eq(markets.currency, 'INR'), eq(markets.status, 'active'))))
+    .filter(isIndiaLaunchMarket);
 
   const variants = input.variants.map((variant) => {
     if (input.status === 'active' && variant.prices.length === 0) throw new Error(`Add an INR price for variant ${variant.title}.`);
@@ -36,6 +39,9 @@ async function normalizeProductInput(input: ProductInput) {
       if (compareAtPriceMinor !== null && compareAtPriceMinor < priceMinor) throw new Error('Compare-at price must be at least the product price.');
       return { marketId: market.id, currency: market.currency, priceMinor, compareAtPriceMinor };
     });
+    if (input.status === 'active' && activeIndiaMarkets.some((market) => !seenMarkets.has(market.id))) {
+      throw new Error(`Add an INR price for every active market to variant ${variant.title}.`);
+    }
     return { ...variant, prices };
   });
 
