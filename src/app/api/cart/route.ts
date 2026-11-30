@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { hasSameOrigin } from '@/lib/security/origin';
-import { enforceRateLimit, requestRateKey } from '@/lib/security/rate-limit';
+import { enforceRateLimit, requestRateKey, requestSessionRateKey } from '@/lib/security/rate-limit';
 import { cartCookieMaxAge, cartCookieName, getCartSnapshot, mutateCart } from '@/modules/cart/service';
 import { cartMutationSchema } from '@/modules/cart/validation';
 
@@ -9,7 +9,7 @@ const unavailable = () => NextResponse.json({ error: 'Cart service is unavailabl
 
 export async function GET(request: NextRequest) {
   if (!process.env.DATABASE_URL) return unavailable();
-  if (!await enforceRateLimit(requestRateKey(request, 'cart-read'), 120, 60)) return NextResponse.json({ error: 'Too many cart requests.' }, { status: 429 });
+  if (!await enforceRateLimit([requestRateKey(request, 'cart-read'), requestSessionRateKey(request, 'cart-read') ?? ''], 120, 60)) return NextResponse.json({ error: 'Too many cart requests.' }, { status: 429 });
   try {
     const snapshot = await getCartSnapshot();
     const response = NextResponse.json({ ...snapshot, token: undefined });
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   if (!hasSameOrigin(request)) return new NextResponse('Forbidden', { status: 403 });
   if (!process.env.DATABASE_URL) return unavailable();
-  if (!await enforceRateLimit(requestRateKey(request, 'cart-write'), 60, 60)) return NextResponse.json({ error: 'Too many cart changes. Try again shortly.' }, { status: 429 });
+  if (!await enforceRateLimit([requestRateKey(request, 'cart-write'), requestSessionRateKey(request, 'cart-write') ?? ''], 60, 60)) return NextResponse.json({ error: 'Too many cart changes. Try again shortly.' }, { status: 429 });
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 }); }
   const parsed = cartMutationSchema.safeParse(body);

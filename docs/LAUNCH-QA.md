@@ -1,0 +1,68 @@
+# Launch QA and sign-off
+
+Use a preview environment with test credentials. Never use production for payment, refund, inventory-race, or failure-injection drills. Record the build SHA, environment, browser/device, test order IDs, outcome, and operator for each run. Redact email addresses, shipping details, session IDs, and provider secrets from recordings.
+
+## Accessibility review
+
+Repository baseline: semantic `main`, heading hierarchy, connected form labels, descriptive product media text, visible focus treatment, reduced-motion styles, and a keyboard skip link are implemented. The UI should still receive a rendered WCAG 2.2 AA audit before launch; source review and automated checks do not replace keyboard and assistive-technology testing.
+
+Preview audit:
+
+- [ ] Run axe (or equivalent) on home, shop, category, product, cart, sign-in, account, checkout return, and admin pages.
+- [ ] Keyboard-only pass: skip link, header and market selector, catalog filters, product variant and cart actions, checkout form, account addresses, and admin forms.
+- [ ] Screen-reader pass with VoiceOver or NVDA: landmarks, labels, errors, status updates, and image alternatives.
+- [ ] Confirm contrast and focus visibility in normal, hover, disabled, and error states.
+- [ ] Confirm reduced-motion preference removes nonessential entrance animation.
+
+## Responsive and real-device pass
+
+Use 375×812, 768×1024, and 1440×900 viewports for layout review. Complete the payment flow on at least one current iOS Safari device and one Android Chrome device using the provider's test mode.
+
+- [ ] No horizontal overflow, clipped controls, or unreadable product/price details.
+- [ ] Market selection remains understandable and never silently changes displayed currency.
+- [ ] Address fields use the right mobile keyboard and autocomplete behavior.
+- [ ] Hosted checkout opens and returns correctly; browser back/cancel preserves the cart.
+- [ ] Focus remains visible and usable with software keyboard and screen zoom enabled.
+- [ ] Capture screenshots at all three viewport sizes and attach them to the release record.
+
+## Payment and inventory drills
+
+Create a disposable test market/product with one or two units of stock. Configure the Stripe test endpoint and webhook secret only in preview.
+
+- [ ] Successful payment marks order paid once, consumes the reservation once, clears the cart, and queues one confirmation email.
+- [ ] Declined/failed payment does not mark the order paid; released stock and discount redemption counters are correct.
+- [ ] Customer cancellation returns to the cart without losing lines.
+- [ ] Session expiry releases inventory and discount redemption exactly once.
+- [ ] Duplicate and out-of-order signed webhook delivery does not duplicate email or inventory movement.
+- [ ] Invalid webhook signature is rejected and causes no order mutation.
+- [ ] Full and partial refunds update local state only after provider confirmation and notify once.
+- [ ] Two concurrent checkouts for the last unit produce at most one payable order.
+- [ ] Currency, amount, inclusive/exclusive tax, and shipping values match the configured market and provider session.
+- [ ] Delete disposable data through normal admin recovery paths and retain the test evidence without PII.
+
+## Production activation checklist
+
+- [ ] Select business entity, hosted payment provider, support mailbox, and customer-facing store domain.
+- [ ] Approve country/region groups, supported currencies, per-market prices, tax registrations/treatment, shipping/carrier rates, customs policy, delivery estimates, and returns.
+- [ ] Publish approved Terms, Privacy, Shipping, and Returns policies; link them from checkout and the footer.
+- [ ] Provision separate development, preview, and production projects/credentials for Supabase, Cloudinary, Upstash, Stripe, Resend, Sentry, Vercel, and the persistent worker host.
+- [ ] Configure WAF and body-size/rate rules in Vercel preview, inspect false positives, then apply the reviewed rules to production.
+- [ ] Schedule database backups, verify retention/access, and restore one backup into a separate recovery project.
+- [ ] Enable Sentry alerts for new production errors, checkout/webhook failures, and worker dead-letter growth; route alerts to the named on-call owner.
+- [ ] Verify email sender authentication and customer support reply handling.
+- [ ] Run migration, storefront, auth, checkout, webhook, worker, monitoring, and rollback checks in preview.
+- [ ] Set `CHECKOUT_ENABLED=true` only after the release owner signs all gates above.
+
+## Release record
+
+| Field | Value |
+| --- | --- |
+| Release commit | |
+| Environment | |
+| QA operator | |
+| Accessibility evidence | |
+| Device/browser evidence | |
+| Payment drill evidence | |
+| Backup restore evidence | |
+| WAF review | |
+| Release decision and approver | |

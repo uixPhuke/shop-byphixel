@@ -26,7 +26,7 @@ export async function startCheckout(raw: unknown, idempotencyKey: string) {
   const parsed = checkoutSchema.safeParse(raw);
   if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Check the checkout details.');
   if (!/^[A-Za-z0-9_-]{16,100}$/.test(idempotencyKey)) throw new Error('Checkout request key is invalid.');
-  if (!process.env.STRIPE_SECRET_KEY) throw new Error('Online checkout is not enabled yet.');
+  if (process.env.CHECKOUT_ENABLED !== 'true' || !process.env.STRIPE_SECRET_KEY) throw new Error('Checkout is not enabled yet.');
   const cookieStore = await cookies();
   const sessionToken = cookieStore.get(cartCookieName)?.value;
   if (!sessionToken) throw new Error('Your cart is empty.');

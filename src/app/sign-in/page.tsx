@@ -20,7 +20,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   }
 
   return (
-    <main className="grid min-h-screen bg-ink text-ivory lg:grid-cols-[1.1fr_0.9fr]">
+    <main id="main-content" tabIndex={-1} className="grid min-h-screen bg-ink text-ivory lg:grid-cols-[1.1fr_0.9fr]">
       <section className="pixel-grid flex min-h-[40vh] flex-col justify-between p-6 md:p-10 lg:min-h-screen">
         <Link aria-label="byphixel home" href="/" className="block w-36"><Image src="/brand/byphixel-logo.webp" alt="byphixel" width={1080} height={500} priority className="h-auto w-full" /></Link>
         <div className="max-w-lg py-14">

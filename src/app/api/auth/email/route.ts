@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { appUrl, hasSameOrigin } from '@/lib/security/origin';
 import { createSupabaseRouteClient } from '@/lib/supabase/route';
 import { emailAuthSchema, safeReturnPath } from '@/lib/validation/auth';
-import { enforceRateLimit, requestRateKey } from '@/lib/security/rate-limit';
+import { enforceRateLimit, identityRateKey, requestRateKey } from '@/lib/security/rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -18,6 +18,7 @@ export async function POST(request: NextRequest) {
     returnTo: form.get('next'),
   });
   if (!parsed.success) return NextResponse.redirect(appUrl('/sign-in?message=invalid-request'), 303);
+  if (!await enforceRateLimit(identityRateKey('auth-email', parsed.data.email), 8, 900)) return NextResponse.redirect(appUrl('/sign-in?message=try-later'), 303);
 
   const { email, password, intent } = parsed.data;
   const returnTo = safeReturnPath(parsed.data.returnTo);

@@ -6,7 +6,8 @@
 - [ ] Define country/region market groups, supported currencies, tax treatment, and shipping coverage.
 - [ ] Confirm Stripe or Razorpay availability for the business entity.
 - [x] Create a separate `byphixel-commerce` app or monorepo workspace.
-- [ ] Add the supplied `logo.webp` to the brand assets after checking its license and dimensions.
+- [x] Add the supplied `logo.webp` to the brand assets. (1080×500 WebP with alpha, aspect ratio preserved.)
+- [ ] Confirm the supplied logo's usage rights before public launch.
 - [ ] Create Supabase project and separate development/production environments.
 - [ ] Create Cloudinary product environment.
 - [ ] Create Redis/Upstash database.
@@ -58,7 +59,7 @@
 ## Phase 5 — Security and performance
 
 - [ ] Configure Vercel WAF rules for auth, cart, checkout, and webhook paths.
-- [ ] Add Redis rate limits per IP, session, account, and route. (IP and route buckets are implemented; session/account buckets remain.)
+- [x] Add Redis rate limits per IP, cart session, account, and route.
 - [ ] Add bot and abuse monitoring.
 - [x] Add CSRF protection for state-changing browser requests.
 - [ ] Add authorization tests for every admin route.
@@ -76,5 +77,5 @@
 - [ ] Set production environment variables.
 - [ ] Configure `shop.byphixel.com` or the selected store route.
 - [ ] Enable monitoring alerts.
-- [ ] Create a rollback and incident-response checklist.
+- [x] Create a rollback and incident-response checklist.
 

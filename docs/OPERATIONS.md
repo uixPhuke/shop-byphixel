@@ -6,7 +6,7 @@ This repository contains the application and deployable worker code. Do not acti
 
 Create independent Supabase projects, Cloudinary credentials, Upstash databases, Stripe keys/webhook endpoints, Resend sending domains, Sentry projects, and Vercel environments for development, preview, and production. Keep every secret in the relevant platform's encrypted environment settings. Never use production customer data or credentials in preview.
 
-Required server variables are listed in `.env.example`. `NEXT_PUBLIC_*` values are public by design. `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, Cloudinary API credentials, Upstash tokens, `REDIS_URL`, Resend keys, and `SENTRY_DSN` must stay server-side.
+Required server variables are listed in `.env.example`. `NEXT_PUBLIC_*` values are public by design. `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, Cloudinary API credentials, Upstash tokens, `REDIS_URL`, Resend keys, and `SENTRY_DSN` must stay server-side. `CHECKOUT_ENABLED` must remain false until market rules, legal/support content, and preview drills are approved.
 
 ## Persistent worker
 
@@ -24,7 +24,7 @@ Configure Vercel Firewall rules in each environment (WAF policies are account/pr
 - Set a small request body limit on JSON APIs, and a separate limit suitable for Stripe's signed webhook payloads.
 - Monitor blocked requests and tune rules in preview before production.
 
-The application also uses atomic Upstash Redis rate limits. Production authentication, cart, checkout, and admin requests fail closed when those credentials are missing.
+The application also uses atomic Upstash Redis rate limits keyed by IP and, where available, hashed cart session, account identity, and route. Raw cart tokens and account identifiers are never used as Redis keys. Production authentication, cart, checkout, and admin requests fail closed when those credentials are missing.
 
 ## Database backup and restore
 
@@ -53,6 +53,21 @@ After restoring, verify migration history, staff roles, product and market count
 4. Verify storefront, auth, product image transformations, worker health, webhooks, email, Sentry events, and WAF counters.
 5. Promote to production only after payment settlement, tax, shipping, privacy, refund, and support procedures are confirmed.
 6. For a bad application release, roll back the Vercel deployment. For a data migration, use a forward corrective migration; restore a database backup only under the incident lead's direction after assessing writes since the backup.
+
+## Monitoring and incident response
+
+Before production, assign a primary incident lead and backup, and configure alert delivery to the on-call channel. In Sentry, alert on new unhandled production errors and sustained error-rate increases. Also alert on checkout-session creation failures, webhook 5xx responses, worker downtime, growing failed/dead-letter jobs, and database connection exhaustion. Keep alert payloads free of addresses, emails, cart tokens, payment identifiers, and secrets.
+
+For a checkout or payment incident:
+
+1. The incident lead records start time, affected environment, current release, and observed symptoms.
+2. If orders or inventory may be inconsistent, set `CHECKOUT_ENABLED=false` in the affected environment. Do not disable signature verification or manually mark an order paid.
+3. Check Stripe event delivery, webhook response codes, application logs by request/event ID, database order/payment/inventory movement rows, and worker dead-letter events.
+4. Reconcile provider payment/refund state against local order snapshots before applying a corrective database change. Keep an audit record for every manual correction.
+5. Roll back the application for a code regression. Use a forward database correction for schema/data issues; restore only to a separate recovery project unless the incident lead approves a production recovery plan.
+6. Re-enable checkout only after the incident lead confirms totals, payment state, inventory, webhook delivery, and worker health. Record cause, customer impact, remediation, and follow-up owner.
+
+`CHECKOUT_ENABLED` defaults to false. The deployment must set it true only after the production activation checklist is signed.
 
 ## Current launch gates
 
