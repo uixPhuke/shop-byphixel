@@ -8,6 +8,10 @@ Foundation for the byphixel store, built as a Next.js App Router modular monolit
 2. Copy `.env.example` to `.env.local` and fill in the development Supabase project values. Set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to render uploaded product images and the matching server-only Cloudinary API credentials to enable admin uploads.
 3. Run `pnpm install`, then `pnpm dev`.
 
+## Run with Docker
+
+With Docker Desktop running, use `docker compose up --build` and open [http://localhost:3000](http://localhost:3000). Compose starts the storefront, a local PostgreSQL database, and Redis; it applies the checked-in Drizzle migrations before starting Next.js. Checkout remains disabled. The local database port is `5433` and Redis is `6380` to avoid clashing with common local services. This compose file is for development only.
+
 Email/password and Google OAuth sessions are created and managed by server route handlers with secure, HTTP-only cookies. Configure Google as an OAuth provider in the Supabase dashboard. In Google Cloud, the authorized redirect URI is the callback URL shown by Supabase; in Supabase Auth, allow `http://localhost:3000/auth/callback` as a redirect URL. Set `NEXT_PUBLIC_APP_URL` separately for local, preview, and production deployments. Email confirmation behavior is configured in Supabase Auth.
 
 `DATABASE_URL` is server-only. Generate migrations with `pnpm db:generate` and apply them with `pnpm db:migrate`; do not use `drizzle-kit push` for deployed environments. The initial launch is India only (`IN` / INR). Product prices are entered as fixed amounts for the selected market; no live exchange-rate conversion is applied. Vercel's country header may suggest India, while checkout validates the shipping destination against the selected market and configured shipping zones. International market activation is currently blocked by launch policy. See [`docs/MARKET-STRATEGY.md`](docs/MARKET-STRATEGY.md) before configuring the India market.

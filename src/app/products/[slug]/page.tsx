@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
 import { StoreHeader } from '@/components/store-header';
+import { ProductCard } from '@/components/product-card';
 import { AddToCart } from '@/components/add-to-cart';
 import { cloudinaryImageUrl } from '@/lib/cloudinary-url';
 import { getCatalogPage, getPublicProduct } from '@/modules/catalog/repository';

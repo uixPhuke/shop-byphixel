@@ -1,0 +1,64 @@
+name: byphixel-shop
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: byphixel
+      POSTGRES_USER: byphixel
+      POSTGRES_PASSWORD: local-only-password
+    ports:
+      - "5433:5432"
+    volumes:
+      - byphixel-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U byphixel -d byphixel"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - byphixel-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      target: development
+    restart: unless-stopped
+    command: ["sh", "-c", "pnpm db:migrate && pnpm dev --hostname 0.0.0.0"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      DATABASE_URL: postgresql://byphixel:local-only-password@db:5432/byphixel
+      DATABASE_SSL: "false"
+      REDIS_URL: redis://redis:6379
+      CHECKOUT_ENABLED: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - byphixel-node-modules:/app/node_modules
+      - byphixel-next-cache:/app/.next
+
+volumes:
+  byphixel-postgres:
+  byphixel-redis:
+  byphixel-node-modules:
+  byphixel-next-cache:
