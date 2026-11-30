@@ -34,6 +34,8 @@ Use Supabase's scheduled backups or point-in-time recovery for production. Restr
 
 For an operator-managed logical backup, run from a trusted machine with the environment's protected `DATABASE_URL`. The scripts set restrictive file permissions, verify the archive index, and require a separate recovery endpoint before a restore:
 
+Use `pg_dump`/`pg_restore` from the same PostgreSQL major version as the source and recovery databases; the scripts reject mismatches before writing or restoring an archive. Keep the recovery project on a separate endpoint and credentials from the source.
+
 ```sh
 ./scripts/db/backup.sh
 ```

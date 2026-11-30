@@ -8,6 +8,7 @@
 - [x] Select Stripe hosted Checkout as the implementation default. (The integration, signature-verified webhooks, idempotency, and refund flow are implemented; business-entity eligibility and live account activation remain launch gates.)
 - [ ] Approve India delivery coverage, tax treatment, and shipping rates using the merchant entity's registrations and carrier rates.
 - [x] Create a separate `byphixel-commerce` app or monorepo workspace.
+- [x] Provide a Docker Compose development stack for the storefront, PostgreSQL, and Redis.
 - [x] Add the supplied `logo.webp` to the brand assets. (1080×500 WebP with alpha, aspect ratio preserved.)
 - [ ] Confirm the supplied logo's usage rights before public launch.
 - [ ] Create Supabase project and separate development/production environments.
@@ -65,14 +66,14 @@
 - [ ] Configure bot and abuse monitoring. (Structured rate-limit events are logged; Vercel bot controls and production alert routing require environment setup.)
 - [x] Add CSRF protection for state-changing browser requests.
 - [x] Add authorization coverage guard for every admin route and admin-only operation.
-- [ ] Add database backups and restore test. (Safe backup/isolated-restore scripts are provided; execution requires a configured recovery database.)
+- [x] Add safe backup and isolated-restore scripts; complete a local Docker backup/restore drill with PostgreSQL 16 client tools and verify restored migration history plus product, market, and order counts. Production backup schedules and restore evidence still require a managed recovery environment.
 - [ ] Run load test for product pages and checkout creation. (Preview-only k6 scripts are provided; a configured Vercel preview is required to execute them.)
 - [x] Add concurrency test for limited inventory reservation.
 - [x] Add dependency and secret scanning in CI.
 
 ## Phase 6 — Launch
 
-- [ ] Run full rendered accessibility audit. (Palette contrast regression tests and a narrow-view keyboard skip-link check pass; the axe/screen-reader review still requires a populated preview.)
+- [ ] Run full rendered accessibility audit. (Local rendered checks covered the homepage, shop, cart, and sign-in at 534px: no horizontal overflow, named visible controls, and image alternatives present. Keyboard flow, axe or equivalent, VoiceOver/NVDA, and the planned 375/768/1440px viewport checks still need a full preview audit.)
 - [ ] Run mobile checkout test on real devices.
 - [ ] Test payment success, failure, cancellation, refund, and duplicate webhook cases.
 - [ ] Verify shipping, tax, legal pages, receipts, and support email.

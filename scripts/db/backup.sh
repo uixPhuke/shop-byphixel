@@ -7,6 +7,14 @@ backup_file="${1:-byphixel-$(date -u +%Y%m%dT%H%M%SZ).dump}"
 
 command -v pg_dump >/dev/null || { echo "pg_dump is required" >&2; exit 1; }
 command -v pg_restore >/dev/null || { echo "pg_restore is required" >&2; exit 1; }
+command -v psql >/dev/null || { echo "psql is required" >&2; exit 1; }
+server_version="$(psql "$DATABASE_URL" -X -Atqc 'show server_version_num')"
+server_major="$((server_version / 10000))"
+dump_major="$(pg_dump --version | sed -E 's/.* ([0-9]+)(\..*)?$/\1/')"
+if [[ "$dump_major" != "$server_major" ]]; then
+  echo "PostgreSQL client version $dump_major does not match database major version $server_major; use matching client tools" >&2
+  exit 1
+fi
 if [[ -e "$backup_file" ]]; then
   echo "Refusing to overwrite existing backup: $backup_file" >&2
   exit 1

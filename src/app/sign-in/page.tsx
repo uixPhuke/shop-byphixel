@@ -58,7 +58,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
             </>
           )}
           <p className="mt-7 text-xs leading-5 text-muted">No account needed to browse or check out as a guest.</p>
-          <Link href="/" className="mt-8 inline-flex text-xs text-muted underline decoration-line underline-offset-4 hover:text-lime">← Back to byphixel</Link>
+          <Link href="/" className="mt-8 inline-flex min-h-6 items-center text-xs text-muted underline decoration-line underline-offset-4 hover:text-lime">← Back to byphixel</Link>
         </div>
       </section>
     </main>

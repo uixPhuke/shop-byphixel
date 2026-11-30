@@ -6,6 +6,16 @@ Use a preview environment with test credentials. Never use production for paymen
 
 Repository baseline: semantic `main`, heading hierarchy, connected form labels, descriptive product media text, visible focus treatment, reduced-motion styles, a keyboard skip link, and a custom accessible 404 page are implemented. Palette contrast tests cover primary text colors on ink/olive backgrounds, and the sign-in page's skip-link keyboard flow was checked in a narrow browser view. The UI should still receive a rendered WCAG 2.2 AA audit before launch; source review and automated checks do not replace keyboard and assistive-technology testing.
 
+## Local preflight — 2026-12-01
+
+- Docker development stack started with healthy PostgreSQL and Redis containers; Drizzle migrations applied.
+- Rendered homepage, shop, cart, account, and sign-in pages at the available 534px browser width. Each had no horizontal overflow; visible controls had accessible names and images had alt attributes.
+- Keyboard Tab reached the skip link first on sign-in; it displayed a solid focus outline and a 135×44px target. Header and footer text links were raised to at least 24px high.
+- `pnpm typecheck`, `pnpm lint`, `pnpm test` (11 files / 27 tests), and `pnpm build` passed inside Docker.
+- PostgreSQL 16 local backup and isolated restore drill passed; migration history and empty product, market, and order counts were checked. The temporary recovery database and dump were removed.
+
+This is a local preflight, not a release sign-off. The catalog is empty, checkout is disabled, and the full axe/keyboard/screen-reader review, planned 375/768/1440px capture set, real-device checkout, and preview payment drills remain outstanding.
+
 Preview audit:
 
 - [ ] Run axe (or equivalent) on home, shop, category, product, cart, sign-in, account, checkout return, and admin pages.

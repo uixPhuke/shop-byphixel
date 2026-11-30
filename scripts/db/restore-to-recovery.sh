@@ -22,6 +22,14 @@ if [[ "$source_identity" == "$recovery_identity" ]]; then
 fi
 
 pg_restore --list "$backup_file" >/dev/null
+dump_server_major="$(pg_restore --list "$backup_file" | sed -nE 's/^; *Dumped from database version:? *([0-9]+).*/\1/p' | head -n 1)"
+recovery_server_version="$(psql "$RECOVERY_DATABASE_URL" -X -Atqc 'show server_version_num')"
+recovery_server_major="$((recovery_server_version / 10000))"
+restore_client_major="$(pg_restore --version | sed -E 's/.* ([0-9]+)(\..*)?$/\1/')"
+if [[ -z "$dump_server_major" || "$dump_server_major" != "$recovery_server_major" || "$restore_client_major" != "$recovery_server_major" ]]; then
+  echo "Backup, restore client, and recovery database must use the same PostgreSQL major version" >&2
+  exit 1
+fi
 pg_restore --no-owner --no-acl --clean --if-exists --dbname="$RECOVERY_DATABASE_URL" "$backup_file"
 psql "$RECOVERY_DATABASE_URL" -X -v ON_ERROR_STOP=1 -Atqc \
   "select 'products=' || count(*) from products; select 'markets=' || count(*) from markets; select 'orders=' || count(*) from orders;"
