@@ -19,7 +19,7 @@ Preview audit:
 Use 375×812, 768×1024, and 1440×900 viewports for layout review. Complete the payment flow on at least one current iOS Safari device and one Android Chrome device using the provider's test mode.
 
 - [ ] No horizontal overflow, clipped controls, or unreadable product/price details.
-- [ ] Market selection remains understandable and never silently changes displayed currency.
+- [ ] India launch selects `IN` / INR clearly and never silently changes displayed currency; non-India destinations cannot reach checkout.
 - [ ] Address fields use the right mobile keyboard and autocomplete behavior.
 - [ ] Hosted checkout opens and returns correctly; browser back/cancel preserves the cart.
 - [ ] Focus remains visible and usable with software keyboard and screen zoom enabled.
@@ -43,7 +43,7 @@ Create a disposable test market/product with one or two units of stock. Configur
 ## Production activation checklist
 
 - [ ] Select business entity, hosted payment provider, support mailbox, and customer-facing store domain.
-- [ ] Approve country/region groups, supported currencies, per-market prices, tax registrations/treatment, shipping/carrier rates, customs policy, delivery estimates, and returns.
+- [ ] Approve India delivery coverage, INR prices, Indian tax registrations/treatment, shipping/carrier rates, delivery estimates, returns, and customer disclosures. International markets remain inactive for this launch.
 - [ ] Publish approved Terms, Privacy, Shipping, and Returns policies; link them from checkout and the footer.
 - [ ] Provision separate development, preview, and production projects/credentials for Supabase, Cloudinary, Upstash, Stripe, Resend, Sentry, Vercel, and the persistent worker host.
 - [ ] Configure WAF and body-size/rate rules in Vercel preview, inspect false positives, then apply the reviewed rules to production.

@@ -9,7 +9,7 @@ The storefront should feel like a designed digital world first and a conventiona
 ## 2. Goals
 
 - Sell physical design products online.
-- Serve customers worldwide through country/region markets with explicit market-specific prices in local currencies.
+- Launch in India only with explicit INR prices. Keep the market model ready for international expansion, but do not activate or advertise non-India destinations during the India-only launch.
 - Support products with variants such as size, color, edition, and format.
 - Make product discovery visual and playful without harming usability.
 - Provide a fast mobile-first shopping experience.
@@ -51,9 +51,10 @@ The storefront should feel like a designed digital world first and a conventiona
 - Limited editions: inventory cap, release time, one-per-customer rules.
 - Digital products later: protected download links and download limits.
 
-## 5. International markets and pricing
+## 5. India launch and future international pricing
 
-- The storefront targets worldwide availability, subject to configured shipping coverage and legal requirements.
+- The initial storefront targets India only (`IN`) and uses INR pricing.
+- International markets are a later phase and remain inactive until country coverage, local pricing, payment acceptance, tax treatment, shipping, customs, and customer policies are approved.
 - Each active market represents one or more countries/regions and has a currency.
 - Product variants may have a separately configured price for each market. Market prices are authoritative fixed prices; currency conversion is not used to calculate checkout totals.
 - Customers can select a market. The selected market is confirmed against the shipping address before checkout totals are calculated.

@@ -2,10 +2,10 @@
 
 ## Phase 0 — Decisions and setup
 
-- [x] Set target storefront coverage to worldwide with market-specific local pricing.
-- [x] Define proposed country/region market groups and supported currencies. (See `MARKET-STRATEGY.md`; draft markets stay inactive until local price, tax, and shipping configuration is approved.)
+- [x] Set the initial storefront scope to India only, with future international expansion supported by the market model.
+- [x] Define the initial India market as `IN` / INR. (See `MARKET-STRATEGY.md`; it stays draft until product prices, tax, shipping, and payment are configured.)
 - [x] Select Stripe hosted Checkout as the implementation default. (The integration, signature-verified webhooks, idempotency, and refund flow are implemented; business-entity eligibility and live account activation remain launch gates.)
-- [ ] Approve country/region coverage, tax treatment, and shipping coverage using the merchant entity's registrations and carrier rates.
+- [ ] Approve India delivery coverage, tax treatment, and shipping rates using the merchant entity's registrations and carrier rates.
 - [x] Create a separate `byphixel-commerce` app or monorepo workspace.
 - [x] Add the supplied `logo.webp` to the brand assets. (1080×500 WebP with alpha, aspect ratio preserved.)
 - [ ] Confirm the supplied logo's usage rights before public launch.
