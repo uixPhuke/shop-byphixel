@@ -44,11 +44,12 @@ async function mergeAccountCarts(targetCartId: string, userId: string, marketId:
   }
 }
 
-export async function ensureCart() {
+export async function ensureCart(sessionTokenOverride?: string) {
   const market = await getSelectedMarket();
   if (!market) throw new Error('Choose a market before adding items to your cart.');
   const cookieStore = await cookies();
-  const token = cookieStore.get(cartCookieName)?.value ?? randomBytes(32).toString('base64url');
+  const requestToken = cookieStore.get(cartCookieName)?.value;
+  const token = sessionTokenOverride ?? requestToken ?? randomBytes(32).toString('base64url');
   const sessionTokenHash = hashToken(token);
   const userId = await currentUserId();
   const db = getDb();
@@ -59,7 +60,7 @@ export async function ensureCart() {
         await tx.delete(cartItems).where(eq(cartItems.cartId, cart.id));
         await tx.update(carts).set({ marketId: market.id, currency: market.currency, userId: userId ?? cart.userId, discountCodeId: null, expiresAt: new Date(Date.now() + cartCookieMaxAge * 1000), updatedAt: new Date() }).where(eq(carts.id, cart.id));
       });
-      return { cartId: cart.id, token, isNew: !cookieStore.get(cartCookieName)?.value, market };
+      return { cartId: cart.id, token, isNew: !requestToken, market };
     }
     if (cart.marketId !== market.id || cart.currency !== market.currency || (userId && cart.userId !== userId)) {
       await db.update(carts).set({ marketId: market.id, currency: market.currency, userId: userId ?? cart.userId, expiresAt: new Date(Date.now() + cartCookieMaxAge * 1000), updatedAt: new Date() }).where(eq(carts.id, cart.id));
@@ -74,15 +75,16 @@ export async function ensureCart() {
       }
     }
     if (userId && cart.userId !== userId) await mergeAccountCarts(cart.id, userId, market.id);
-    return { cartId: cart.id, token, isNew: !cookieStore.get(cartCookieName)?.value, market };
+    return { cartId: cart.id, token, isNew: !requestToken, market };
   }
   const [created] = await db.insert(carts).values({ sessionTokenHash, marketId: market.id, currency: market.currency, userId, expiresAt: new Date(Date.now() + cartCookieMaxAge * 1000) }).returning({ id: carts.id });
   if (!created) throw new Error('Cart could not be created.');
-  return { cartId: created.id, token, isNew: true, market };
+  return { cartId: created.id, token, isNew: !requestToken, market };
 }
 
-export async function getCartSnapshot() {
-  const { cartId, token, isNew, market } = await ensureCart();
+export async function getCartSnapshot(sessionTokenOverride?: string) {
+  const { cartId, token, isNew, market } = await ensureCart(sessionTokenOverride);
+  const outerProductId = sql.raw('"products"."id"');
   const lines = await getDb().select({
     id: cartItems.id,
     variantId: productVariants.id,
@@ -94,7 +96,7 @@ export async function getCartSnapshot() {
     availableQuantity: inventoryItems.availableQuantity,
     productTitle: products.title,
     productSlug: products.slug,
-    heroImage: sql<string | null>`(select pm.cloudinary_public_id from product_media pm where pm.product_id = ${products.id} order by case when pm.role = 'hero' then 0 else 1 end, pm.sort_order asc limit 1)`,
+    heroImage: sql<string | null>`(select pm.cloudinary_public_id from product_media pm where pm.product_id = ${outerProductId} order by case when pm.role = 'hero' then 0 else 1 end, pm.sort_order asc limit 1)`,
   }).from(cartItems)
     .innerJoin(productVariants, eq(productVariants.id, cartItems.variantId))
     .innerJoin(products, eq(products.id, productVariants.productId))
@@ -108,11 +110,11 @@ export async function getCartSnapshot() {
 }
 
 export async function mutateCart(input: { action: 'add' | 'remove' | 'quantity'; variantId: string; quantity?: number }) {
-  const { cartId, market } = await ensureCart();
+  const { cartId, market, token } = await ensureCart();
   const db = getDb();
   if (input.action === 'remove') {
     await db.delete(cartItems).where(and(eq(cartItems.cartId, cartId), eq(cartItems.variantId, input.variantId)));
-    return;
+    return token;
   }
   const [variant] = await db.select({ id: productVariants.id, price: productVariantPrices.priceMinor, available: inventoryItems.availableQuantity }).from(productVariants)
     .innerJoin(products, eq(products.id, productVariants.productId))
@@ -127,6 +129,7 @@ export async function mutateCart(input: { action: 'add' | 'remove' | 'quantity';
   if ((variant.available ?? 0) < quantity) throw new Error('There is not enough inventory available for that quantity.');
   if (existing) await db.update(cartItems).set({ quantity, unitPriceSnapshotMinor: variant.price, updatedAt: new Date() }).where(eq(cartItems.id, existing.id));
   else await db.insert(cartItems).values({ cartId, variantId: variant.id, quantity, unitPriceSnapshotMinor: variant.price });
+  return token;
 }
 
 export async function applyDiscount(code: string) {

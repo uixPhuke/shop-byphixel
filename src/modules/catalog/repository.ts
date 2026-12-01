@@ -42,16 +42,17 @@ function priceExpression(marketId: string | null) {
     select min(pvp.price_minor)::int
     from product_variant_prices pvp
     inner join product_variants pv on pv.id = pvp.variant_id
-    where pv.product_id = ${products.id}
+    where pv.product_id = ${outerProductId}
       and pv.status = 'active'
       and pvp.market_id = ${marketId}::uuid
   )`;
 }
 
+const outerProductId = sql.raw('"products"."id"');
 const heroImageExpression = sql<string | null>`(
   select pm.cloudinary_public_id
   from product_media pm
-  where pm.product_id = ${products.id}
+  where pm.product_id = ${outerProductId}
   order by case when pm.role = 'hero' then 0 else 1 end, pm.sort_order asc
   limit 1
 )`;

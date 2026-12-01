@@ -9,12 +9,14 @@ Repository baseline: semantic `main`, heading hierarchy, connected form labels, 
 ## Local preflight — 2026-12-01
 
 - Docker development stack started with healthy PostgreSQL and Redis containers; Drizzle migrations applied.
-- Rendered homepage, shop, cart, account, and sign-in pages at the available 534px browser width. Each had no horizontal overflow; visible controls had accessible names and images had alt attributes.
+- Checked layout metrics at 375×812, 768×1024, and 1440×900 for the homepage, shop, sign-in, product, category, and cart (empty and populated) states; none had horizontal overflow.
+- Ran axe-core WCAG 2.2 A/AA rules on home, shop, category, product, cart, sign-in, account, about, and checkout return at 375px and 1440px; zero violations were reported. The product/category/cart checks used temporary local-only data, which was removed after the audit.
+- Exercised the India product page with a temporary INR market and product. The first add-to-bag persisted into the guest cart; checkout stayed unavailable while `CHECKOUT_ENABLED=false`. The temporary product, market, shipping zone, and cart rows were removed afterward.
 - Keyboard Tab reached the skip link first on sign-in; it displayed a solid focus outline and a 135×44px target. Header and footer text links were raised to at least 24px high.
-- `pnpm typecheck`, `pnpm lint`, `pnpm test` (11 files / 27 tests), and `pnpm build` passed inside Docker.
+- `pnpm typecheck`, `pnpm lint`, `pnpm test` (12 files / 28 tests), and `pnpm build` passed inside Docker.
 - PostgreSQL 16 local backup and isolated restore drill passed; migration history and empty product, market, and order counts were checked. The temporary recovery database and dump were removed.
 
-This is a local preflight, not a release sign-off. The catalog is empty, checkout is disabled, and the full axe/keyboard/screen-reader review, planned 375/768/1440px capture set, real-device checkout, and preview payment drills remain outstanding.
+This is a local preflight, not a release sign-off. The catalog is empty and checkout is disabled. A screen-reader and full keyboard pass (especially admin workflows), real-device checkout, viewport screenshots, and preview payment drills remain outstanding.
 
 Preview audit:
 

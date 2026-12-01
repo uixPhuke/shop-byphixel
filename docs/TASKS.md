@@ -73,7 +73,7 @@
 
 ## Phase 6 — Launch
 
-- [ ] Run full rendered accessibility audit. (Local rendered checks covered the homepage, shop, cart, and sign-in at 534px: no horizontal overflow, named visible controls, and image alternatives present. Keyboard flow, axe or equivalent, VoiceOver/NVDA, and the planned 375/768/1440px viewport checks still need a full preview audit.)
+- [ ] Run full rendered accessibility audit. (Local axe-core WCAG 2.2 A/AA checks reported zero violations on customer routes at 375px and 1440px; layout metrics passed at 375/768/1440px for homepage, shop, product, category, and cart states. Admin-only screens, complete keyboard coverage, and a VoiceOver/NVDA pass remain outstanding.)
 - [ ] Run mobile checkout test on real devices.
 - [ ] Test payment success, failure, cancellation, refund, and duplicate webhook cases.
 - [ ] Verify shipping, tax, legal pages, receipts, and support email.

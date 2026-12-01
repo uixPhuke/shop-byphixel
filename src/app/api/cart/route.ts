@@ -29,8 +29,8 @@ export async function POST(request: NextRequest) {
   const parsed = cartMutationSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Check your cart change.' }, { status: 400 });
   try {
-    await mutateCart(parsed.data);
-    const snapshot = await getCartSnapshot();
+    const cartToken = await mutateCart(parsed.data);
+    const snapshot = await getCartSnapshot(cartToken);
     const response = NextResponse.json({ ...snapshot, token: undefined });
     response.cookies.set(cartCookieName, snapshot.token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: cartCookieMaxAge });
     return response;
