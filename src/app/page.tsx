@@ -16,7 +16,7 @@ export default async function HomePage() {
   const [market, categories] = await Promise.all([getSelectedMarket(), getPublicCategories()]);
   const featured = await getCatalogPage({ marketId: market?.id ?? null, currency: market?.currency ?? null, pageSize: 4 });
 
-  return <main id="main-content" tabIndex={-1} className="min-h-screen overflow-clip bg-ink text-ivory">
+  return <main id="main-content" tabIndex={-1} className="min-h-screen overflow-clip bg-ink text-paper">
     <StoreHeader />
     <section className="campaign">
       <Image src="/editorial/style.webp" alt="" fill priority sizes="100vw" className="campaign-photo" />
@@ -42,10 +42,10 @@ export default async function HomePage() {
           </Link>
         ))}
       </div>
-      {categories.length > 0 && <nav aria-label="Shop by collection" className="mt-5 flex flex-wrap gap-2">{categories.slice(0, 6).map((category) => <Link key={category.id} href={`/shop/${category.slug}` as Route} className="border border-line px-3 py-2 text-[10px] uppercase text-muted hover:border-lime hover:text-lime">{category.name}</Link>)}</nav>}
+      {categories.length > 0 && <nav aria-label="Shop by collection" className="mt-5 flex flex-wrap gap-2">{categories.slice(0, 6).map((category) => <Link key={category.id} href={`/shop/${category.slug}` as Route} className="border border-line px-3 py-2 text-[10px] uppercase text-muted hover:border-accent hover:text-accent">{category.name}</Link>)}</nav>}
     </section>
 
-    <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10 md:pb-28"><div className="mb-7 flex items-end justify-between border-b border-line pb-4"><div><p className="pixel-label mb-3 text-[10px] uppercase text-lime">Collection</p><h2 className="text-2xl md:text-4xl">From the studio.</h2></div><span className="font-mono text-[10px] text-muted">{featured.total.toString().padStart(2, '0')} PIECES</span></div>{featured.items.length ? <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{featured.items.map((item) => <ProductCard key={item.id} item={item} />)}</div> : <div className="grid gap-5 border-y border-line py-8 sm:grid-cols-2 sm:items-center md:py-12"><div><p className="pixel-label text-[10px] uppercase text-lime">The first edition is taking shape</p><p className="mt-3 max-w-xl text-sm leading-6 text-muted">The shop is being prepared for its India launch. Browse the collection as pieces become available.</p></div><Link href="/shop" className="w-fit border border-lime px-5 py-3 text-xs uppercase tracking-wide text-lime hover:bg-lime hover:text-ink">Visit the shop ↗</Link></div>}</section>
+    <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10 md:pb-28"><div className="mb-7 flex items-end justify-between border-b border-line pb-4"><div><p className="pixel-label mb-3 text-[10px] uppercase text-accent">Collection</p><h2 className="text-2xl md:text-4xl">From the studio.</h2></div><span className="font-mono text-[10px] text-muted">{featured.total.toString().padStart(2, '0')} PIECES</span></div>{featured.items.length ? <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{featured.items.map((item) => <ProductCard key={item.id} item={item} />)}</div> : <div className="grid gap-5 border-y border-line py-8 sm:grid-cols-2 sm:items-center md:py-12"><div><p className="pixel-label text-[10px] uppercase text-accent">The first edition is taking shape</p><p className="mt-3 max-w-xl text-sm leading-6 text-muted">The shop is being prepared for its India launch. Browse the collection as pieces become available.</p></div><Link href="/shop" className="w-fit border border-accent px-5 py-3 text-xs uppercase tracking-wide text-accent hover:bg-accent hover:text-ink">Visit the shop ↗</Link></div>}</section>
 
     <StoreFooter />
   </main>;

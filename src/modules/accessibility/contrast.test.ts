@@ -22,9 +22,9 @@ function contrast(foreground: string, background: string) {
 }
 
 describe('byphixel palette text contrast', () => {
-  it('keeps text colors at WCAG AA normal-text contrast on ink and olive surfaces', () => {
-    const foregroundTokens = ['ivory', 'muted', 'lime', 'danger', 'success'];
-    const backgroundTokens = ['ink', 'olive'];
+  it('keeps text colors at WCAG AA normal-text contrast on ink and surface surfaces', () => {
+    const foregroundTokens = ['paper', 'muted', 'accent', 'danger', 'success'];
+    const backgroundTokens = ['ink', 'surface'];
     for (const foreground of foregroundTokens) {
       for (const background of backgroundTokens) {
         expect(contrast(color(foreground), color(background)), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5);
@@ -32,7 +32,7 @@ describe('byphixel palette text contrast', () => {
     }
   });
 
-  it('keeps ink text on the primary lime action color legible', () => {
-    expect(contrast(color('ink'), color('lime'))).toBeGreaterThanOrEqual(4.5);
+  it('keeps ink text on the primary accent action color legible', () => {
+    expect(contrast(color('ink'), color('accent'))).toBeGreaterThanOrEqual(4.5);
   });
 });

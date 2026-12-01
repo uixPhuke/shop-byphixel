@@ -21,30 +21,24 @@ Never stretch the logo. Preserve its aspect ratio and provide enough clear space
 
 ## 3. Color tokens
 
-Use the existing byphixel palette as the foundation:
+Use black for the canvas, charcoal for raised surfaces and white for primary actions. Keep editorial campaign photography monochrome. Preserve the original colors of product photographs so buyers can compare variants.
 
 ```css
 :root {
-  --ink: #0a0d04;
-  --olive: #1a2209;
-  --lime: #c0f53d;
-  --lime-soft: #cff65c;
-  --ivory: #fafff3;
-  --mist: #edf2e6;
-  --muted: #a6b397;
-  --line: #2b3517;
-  --danger: #d9584d;
-  --success: #65c466;
+  --ink: #090909;
+  --surface: #1b1b1b;
+  --accent: #ffffff;
+  --accent-hover: #dddddd;
+  --paper: #f5f5f5;
+  --mist: #e7e7e7;
+  --muted: #b2b2b2;
+  --line: #404040;
+  --danger: #eeeeee;
+  --success: #cecece;
 }
 ```
 
-Contrast rules:
-
-- Use ink text on ivory and lime surfaces.
-- Use ivory text on ink surfaces.
-- Do not use lime text for long paragraphs on ivory.
-- Lime is an accent, focus indicator, selected state, and action color—not the default body color.
-- Every interactive state needs a non-color indicator such as border, icon, underline, or text change.
+Use dark text on white controls. Identify the current destination with an underline and report errors and availability in words. Keyboard focus must remain visible on both light and dark surfaces.
 
 ## 4. Typography
 
