@@ -21,24 +21,24 @@ Never stretch the logo. Preserve its aspect ratio and provide enough clear space
 
 ## 3. Color tokens
 
-Use black for the canvas, charcoal for raised surfaces and white for primary actions. Keep editorial campaign photography monochrome. Preserve the original colors of product photographs so buyers can compare variants.
+Use midnight navy for the canvas, slate for raised surfaces, and acid lime for action accents. Campaign photography uses cool blue studio light. Preserve the original colors of product photographs so buyers can compare variants.
 
 ```css
 :root {
-  --ink: #090909;
-  --surface: #1b1b1b;
-  --accent: #ffffff;
-  --accent-hover: #dddddd;
+  --ink: #141822;
+  --surface: #202635;
+  --accent: #e4ff53;
+  --accent-hover: #eefca7;
   --paper: #f5f5f5;
   --mist: #e7e7e7;
-  --muted: #b2b2b2;
-  --line: #404040;
+  --muted: #bbc1ce;
+  --line: #424b5d;
   --danger: #eeeeee;
   --success: #cecece;
 }
 ```
 
-Use dark text on white controls. Identify the current destination with an underline and report errors and availability in words. Keyboard focus must remain visible on both light and dark surfaces.
+Use dark text on white and lime controls. Identify the current destination with an underline and report errors and availability in words. Keyboard focus must remain visible on both light and dark surfaces.
 
 ## 4. Typography
 
