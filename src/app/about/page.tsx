@@ -14,9 +14,9 @@ export default function AboutPage() {
     <section className="mx-auto grid max-w-[1440px] gap-12 px-5 pb-20 pt-10 md:grid-cols-12 md:gap-8 md:px-10 md:pb-28 md:pt-16">
       <div className="md:col-span-8">
         <p className="pixel-label mb-5 text-[10px] uppercase text-lime">Byphixel / The studio</p>
-        <h1 className="serif-display max-w-4xl text-5xl leading-[0.98] tracking-tight md:text-8xl">Design for the things that stay with you.</h1>
+        <h1 className="dot-display max-w-4xl text-5xl leading-[0.98] tracking-tight md:text-8xl">Design for the things that stay with you.</h1>
       </div>
-      <div className="pixel-art-panel relative flex min-h-72 items-end overflow-hidden border border-line p-6 md:col-span-4 md:min-h-[360px]">
+      <div className="pixel-art-panel relative rounded-xl flex min-h-72 items-end overflow-hidden border border-line p-6 md:col-span-4 md:min-h-[360px]">
         <div aria-hidden="true" className="pixel-art-sun" />
         <div aria-hidden="true" className="pixel-art-step absolute bottom-14 right-8" />
         <p className="pixel-label relative z-10 max-w-36 text-[10px] uppercase leading-5 text-ivory">A small signal in a noisy world.</p>

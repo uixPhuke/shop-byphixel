@@ -1,17 +1,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { MarketSelector } from '@/components/market-selector';
 
-export async function StoreHeader({ returnTo = '/' }: { returnTo?: string }) {
-  void returnTo;
-  return <header className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-10 md:py-7">
-    <Link aria-label="byphixel home" href="/" className="block w-[118px] md:w-[150px]"><Image src="/brand/byphixel-logo.webp" alt="byphixel" width={1080} height={500} priority className="h-auto w-full" /></Link>
-    <MarketSelector />
-    <nav aria-label="Main navigation" className="studio-dock">
-      <Link href="/shop">Shop</Link>
-      <Link href="/about">Studio</Link>
-      <Link href="/account">Account</Link>
-      <Link href="/cart" className="dock-bag">Bag ↗</Link>
-    </nav>
-  </header>;
+export function StoreHeader({ returnTo = '/' }: { returnTo?: string }) {
+  const links = [
+    ['/shop', 'Shop'], ['/about', 'Studio'], ['/account', 'Account'], ['/cart', 'Bag'],
+  ] as const;
+  return (
+    <header className="store-mast">
+      <nav aria-label="Main navigation" className="store-menu">
+        <Link href="/" aria-label="byphixel home" className="menu-logo">
+          <Image src="/brand/byphixel-logo.webp" alt="" width={1080} height={500} priority />
+        </Link>
+        {links.map(([href, label]) => (
+          <Link key={href} href={href} aria-current={returnTo === href ? 'page' : href === '/shop' && /^\/(shop|products)\//.test(returnTo) ? 'location' : undefined} className={href === '/cart' ? 'menu-bag' : undefined}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
 }

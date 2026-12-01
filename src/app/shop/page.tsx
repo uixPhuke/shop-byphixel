@@ -42,7 +42,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const title = productTypes.find((item) => item.value === productType)?.label ?? 'The collection';
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-ivory">
-      <StoreHeader />
+      <StoreHeader returnTo="/shop" />
       <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-8 md:px-10">
         <h1 className="dot-display mb-7 text-5xl tracking-tight md:text-7xl">{title}</h1>
         <nav aria-label="Product types" className="flex flex-wrap gap-2 border-y border-line py-4">

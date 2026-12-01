@@ -16,7 +16,7 @@ export default async function HomePage() {
   const [market, categories] = await Promise.all([getSelectedMarket(), getPublicCategories()]);
   const featured = await getCatalogPage({ marketId: market?.id ?? null, currency: market?.currency ?? null, pageSize: 4 });
 
-  return <main id="main-content" tabIndex={-1} className="min-h-screen overflow-hidden bg-ink text-ivory">
+  return <main id="main-content" tabIndex={-1} className="min-h-screen overflow-clip bg-ink text-ivory">
     <StoreHeader />
     <section className="campaign">
       <Image src="/editorial/style.webp" alt="" fill priority sizes="100vw" className="campaign-photo" />

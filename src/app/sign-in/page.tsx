@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import { StoreHeader } from '@/components/store-header';
+import { StoreFooter } from '@/components/store-footer';
 import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -20,16 +21,13 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="grid min-h-screen bg-ink text-ivory lg:grid-cols-[1.1fr_0.9fr]">
-      <section className="pixel-grid flex min-h-[40vh] flex-col justify-between p-6 md:p-10 lg:min-h-screen">
-        <Link aria-label="byphixel home" href="/" className="block w-36"><Image src="/brand/byphixel-logo.webp" alt="byphixel" width={1080} height={500} priority className="h-auto w-full" /></Link>
-        <div className="max-w-lg py-14">
-          <p className="pixel-label mb-5 text-[10px] uppercase text-lime">A good place to begin</p>
-          <h1 className="serif-display text-5xl leading-[0.98] tracking-[-0.04em] md:text-7xl">Your next<br />favorite thing<br /><span className="text-lime">is out there.</span></h1>
-        </div>
-        <p className="font-mono text-[10px] text-muted">BYPHIXEL / ACCOUNT ACCESS</p>
-      </section>
-
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-ivory">
+      <StoreHeader returnTo="/account" />
+      <div className="account-entry mx-auto grid max-w-6xl px-5 lg:grid-cols-2">
+        <section className="self-center py-8 md:p-10">
+          <h1 className="dot-display text-4xl md:text-6xl">Your account</h1>
+          <p className="mt-4 text-sm text-muted">Track orders and manage your delivery addresses.</p>
+        </section>
       <section className="flex items-center justify-center border-t border-line px-5 py-14 lg:border-l lg:border-t-0 md:px-10">
         <div className="w-full max-w-md">
           <p className="pixel-label mb-3 text-[10px] uppercase text-lime">Account</p>
@@ -40,7 +38,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
             </form>
           ) : (
             <>
-              <p className="mb-8 text-sm leading-6 text-muted">Sign in to keep your finds close. Guest checkout stays open, too.</p>
+              <p className="mb-8 text-sm leading-6 text-muted">Sign in to keep your finds close. </p>
               {params.message && messages[params.message] && <p role="status" className="mb-5 border border-line bg-olive px-4 py-3 text-sm text-ivory">{messages[params.message]}</p>}
               <a href={`/api/auth/google?next=${encodeURIComponent(params.next ?? '/')}`} className="mb-6 flex w-full items-center justify-center border border-line px-5 py-3.5 text-sm transition-colors hover:border-lime hover:text-lime focus-visible:border-lime">Continue with Google <span aria-hidden="true" className="ml-2">↗</span></a>
               <div className="mb-6 flex items-center gap-4 text-[10px] uppercase tracking-[0.14em] text-muted"><span className="h-px flex-1 bg-line" />or use email<span className="h-px flex-1 bg-line" /></div>
@@ -61,6 +59,8 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           <Link href="/" className="mt-8 inline-flex min-h-6 items-center text-xs text-muted underline decoration-line underline-offset-4 hover:text-lime">← Back to byphixel</Link>
         </div>
       </section>
+      </div>
+      <StoreFooter />
     </main>
   );
 }
