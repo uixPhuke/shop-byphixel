@@ -178,3 +178,29 @@ main [role=alert] { border-inline-start: 3px solid currentColor; padding-inline-
 .admin-workspace thead { background: #262626; }
 .admin-workspace tbody tr:hover { background: #161616; }
 .admin-workspace nav a:focus-visible, .footer-index nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+.catalog-sort { position: relative; min-width: 0; }
+.catalog-sort summary {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  height: 100%; min-height: 48px; padding: .4rem .85rem; border: 1px solid #797979;
+  background: var(--surface); border-radius: 6px; cursor: pointer; list-style: none;
+  font-size: .875rem; line-height: 1.25;
+}
+.catalog-sort summary::-webkit-details-marker { display: none; }
+.catalog-sort summary small { display: block; color: var(--muted); font: .65rem var(--font-geist-mono), monospace; }
+.catalog-sort summary:hover, .catalog-sort[open] summary { border-color: var(--paper); }
+.sort-chevron { width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.catalog-sort[open] .sort-chevron { transform: rotate(225deg); }
+.sort-options {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0;
+  width: max(100%, 12rem); padding: 4px; background: #181818; border: 1px solid #797979;
+  border-radius: 8px; box-shadow: 0 8px 24px #0006;
+}
+.sort-option { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 4px; cursor: pointer; font-size: .875rem; }
+.sort-option input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.sort-option:hover { background: #333; }
+.sort-option:has(:checked) { background: var(--paper); color: var(--ink); }
+.sort-option:has(:focus-visible) { outline: 2px solid var(--paper); outline-offset: -3px; box-shadow: inset 0 0 0 4px var(--ink); }
+.sort-check { visibility: hidden; }
+.sort-option :checked ~ .sort-check { visibility: visible; }
+@media (min-width: 640px) { .catalog-sort { min-width: 12rem; } }

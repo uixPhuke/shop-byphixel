@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { Route } from 'next';
 import { redirect } from 'next/navigation';
 import { StoreHeader } from '@/components/store-header';
+import { CatalogSortDropdown } from '@/components/catalog-sort';
 import { ProductCard } from '@/components/product-card';
 import { getCatalogPage, getPublicCategories, type CatalogProductType, type CatalogSort } from '@/modules/catalog/repository';
 import { getSelectedMarket } from '@/modules/markets/service';
@@ -68,10 +69,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           <label className="col-span-2 sm:col-span-1"><span className="sr-only">Search products</span>
             <input type="search" name="q" defaultValue={search} maxLength={100} placeholder="Search the collection" className="w-full border border-line bg-surface px-4 py-3 text-sm" />
           </label>
-          <select aria-label="Sort products" name="sort" defaultValue={sort} className="min-w-0 border border-line bg-ink px-3 text-sm">
-            <option value="newest">Newest first</option><option value="title">Name A–Z</option>
-            <option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option>
-          </select>
+          <CatalogSortDropdown key={JSON.stringify([sort, search, productType, params.category, page])} initial={sort} />
           <button className="rounded-md bg-paper px-5 py-3 text-sm font-medium text-ink hover:bg-accent-hover">Apply</button>
         </form>
         {categories.length > 0 && <nav aria-label="Collections" className="mb-6 flex flex-wrap gap-4 text-sm">
