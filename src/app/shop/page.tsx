@@ -44,7 +44,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-ivory">
       <StoreHeader />
       <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-8 md:px-10">
-        <h1 className="serif-display mb-7 text-5xl tracking-tight md:text-7xl">{title}</h1>
+        <h1 className="dot-display mb-7 text-5xl tracking-tight md:text-7xl">{title}</h1>
         <nav aria-label="Product types" className="flex flex-wrap gap-2 border-y border-line py-4">
           {[{ value: '', label: 'All objects' }, ...productTypes].map(({ value, label }) => {
             const active = value === (productType ?? '');
@@ -73,7 +73,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         </div>
         {result.items.length ? <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
           {result.items.map(item => <ProductCard key={item.id} item={item} />)}
-        </div> : <div className="pixel-grid border border-line px-6 py-12 sm:p-12">
+        </div> : <div className="studio-empty rounded-xl border border-line px-6 py-12 sm:p-12">
           <h2 className="serif-display text-3xl">{filtered ? 'No matching pieces' : 'Our first collection is on its way'}</h2>
           <p className="my-4 max-w-md text-sm leading-6 text-muted">{filtered ? 'Try a different search or browse all objects.' : 'Clothing, prints and accessories will appear here when the studio releases them.'}</p>
           <Link className="inline-flex min-h-11 items-center border-b border-lime text-sm text-lime" href={filtered ? '/shop' : '/about'}>{filtered ? 'Browse all objects' : 'About the studio'} ↗</Link>
