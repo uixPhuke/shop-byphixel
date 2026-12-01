@@ -8,8 +8,8 @@ import { getCatalogPage, getPublicCategories } from '@/modules/catalog/repositor
 import { getSelectedMarket } from '@/modules/markets/service';
 
 const edits = [
-  { label: 'Prints & posters', type: 'poster', image: '/editorial/print.webp' },
   { label: 'Clothing', type: 'apparel', image: '/editorial/style.webp' },
+  { label: 'Prints & posters', type: 'poster', image: '/editorial/print.webp' },
 ] as const;
 
 export default async function HomePage() {
@@ -18,23 +18,27 @@ export default async function HomePage() {
 
   return <main id="main-content" tabIndex={-1} className="min-h-screen overflow-clip bg-ink text-paper">
     <StoreHeader />
-    <section className="cover-spread">
-      <div className="cover-copy entrance">
-        <h1>Objects for<br /><em>everyday life.</em></h1>
-        <p>Independent clothing, prints and accessories from the byphixel studio.</p>
-        <Link href="/shop" className="cover-action">Shop the collection <span aria-hidden="true">↗</span></Link>
-      </div>
-      <div className="cover-image">
-        <Image src="/editorial/style.webp" alt="" fill priority sizes="(max-width: 700px) 100vw, 52vw" className="object-cover" />
+    <section className="campaign">
+      <Image src="/editorial/style.webp" alt="" fill priority sizes="100vw" className="campaign-photo" />
+      <div className="campaign-light" aria-hidden="true" />
+      <div className="campaign-ring" aria-hidden="true" />
+      <nav aria-label="Browse by category" className="campaign-types">
+        <Link href="/shop?type=apparel">Clothing</Link>
+        <Link href="/shop?type=poster">Prints &amp; posters</Link>
+        <Link href="/shop?type=accessory">Accessories</Link>
+      </nav>
+      <div className="campaign-title entrance">
+        <h1 className="dot-display">Objects for<br />everyday life</h1>
+        <Link href="/shop" className="campaign-button">Shop the collection <span aria-hidden="true">↗</span></Link>
       </div>
     </section>
     <section className="studio-edits">
-      <h2 className="edit-title">Shop by category</h2>
+      <h2 className="dot-display mb-8 text-4xl md:text-7xl">Studio edits</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         {edits.map(edit => (
           <Link key={edit.type} href={`/shop?type=${edit.type}`} className="edit-card">
             <Image src={edit.image} alt="" fill sizes="(max-width:640px) 100vw, 50vw" className="object-cover" />
-            <span>{edit.label}<b aria-hidden="true">↗</b></span>
+            <span>{edit.label} ↗</span>
           </Link>
         ))}
       </div>
