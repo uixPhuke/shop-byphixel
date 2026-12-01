@@ -13,7 +13,7 @@ if (cartCookies.length < virtualUsers) throw new Error('Provide one CART_COOKIES
 export const options = {
   vus: virtualUsers,
   iterations: virtualUsers,
-  thresholds: { http_req_failed: ['rate<0.02'], http_req_duration: ['p(95)<2000'] },
+  thresholds: { checks: ['rate==1'], http_req_failed: ['rate<0.02'], http_req_duration: ['p(95)<2000'] },
 };
 
 export default function createPreviewCheckout() {
@@ -21,8 +21,8 @@ export default function createPreviewCheckout() {
   const response = http.post(`${baseUrl}/api/checkout`, JSON.stringify({
     email: 'checkout-load-test@example.invalid',
     shippingAddress: {
-      name: 'Preview Load Test', line1: '1 Test Street', line2: '', city: 'Test City',
-      region: 'CA', postalCode: '94105', country: 'US',
+      name: 'Preview Load Test', line1: '1 Test Street', line2: '', city: 'Bengaluru',
+      region: 'KA', postalCode: '560001', country: 'IN',
     },
   }), {
     headers: {
