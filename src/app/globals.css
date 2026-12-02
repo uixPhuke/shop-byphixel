@@ -119,7 +119,7 @@ html { scroll-padding-top: 84px; }
 .footer-credit { margin: 5% 0 1%; text-align: center; color: #adadad; font-size: .75rem; }
 .footer-signature { width: 100%; aspect-ratio: 1080/500; mask: url('/brand/byphixel-logo.webp') center/contain no-repeat; background: var(--paper); }
 .account-entry { padding-block: clamp(24px,6vw,90px); }
-main:has(.store-mast) input:not([type=checkbox]), main:has(.store-mast) select, .admin-workspace :is(input, select, textarea) { border-radius: 6px; }
+main input:not([type=checkbox]), main select, .admin-workspace :is(input, select, textarea) { border-radius: 6px; }
 .admin-workspace header { background: var(--surface); }
 .admin-workspace nav a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; }
 .admin-workspace nav a:hover { background: var(--ink); }
@@ -173,9 +173,6 @@ main [role=alert] { border-inline-start: 3px solid currentColor; padding-inline-
 
 /* Campaign cover and shared editorial surfaces */
 .look-home { position: relative; }
-.look-home > .store-mast { position: absolute; right: 0; top: 0; border: 0; color: white; }
-.look-home .menu-logo { display: none; }
-.look-home .store-menu { text-shadow: 0 1px 6px #030817; }
 .look-cover { position: relative; isolation: isolate; min-height: clamp(600px, 97svh, 1100px); color: white; background: #09152e; overflow: hidden; }
 .look-photo { z-index: -3; object-fit: cover; object-position: center 45%; }
 .look-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg,#040a1d8a,transparent 32%,transparent 55%,#07132bd4),linear-gradient(90deg,#060d2560,transparent 40%); }

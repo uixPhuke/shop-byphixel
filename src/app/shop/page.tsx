@@ -3,12 +3,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Route } from 'next';
 import { redirect } from 'next/navigation';
-import { StoreHeader } from '@/components/store-header';
 import { CatalogSortDropdown } from '@/components/catalog-sort';
 import { ProductCard } from '@/components/product-card';
 import { getCatalogPage, getPublicCategories, type CatalogProductType, type CatalogSort } from '@/modules/catalog/repository';
 import { getSelectedMarket } from '@/modules/markets/service';
-import { StoreFooter } from '@/components/store-footer';
 
 export const metadata: Metadata = { title: 'Shop', description: 'Explore clothing, art prints, accessories, and objects from byphixel.' };
 
@@ -53,7 +51,6 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   }
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-paper">
-      <StoreHeader returnTo="/shop" />
       <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-8 md:px-10">
         <header className="catalog-heading"><h1>{title}</h1><span className="pixel-label">{result.total} {result.total === 1 ? 'piece' : 'pieces'}</span></header>
         <nav aria-label="Product types" className="catalog-tabs">
@@ -95,7 +92,6 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           </div>
         </nav>}
       </section>
-      <StoreFooter />
     </main>
   );
 }

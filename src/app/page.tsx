@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Route } from 'next';
 import { CampaignCover } from '@/components/campaign-cover';
-import { StoreHeader } from '@/components/store-header';
 import { StudioEditions } from '@/components/studio-editions';
 import './campaign-spreads.css';
 import { ProductCard } from '@/components/product-card';
@@ -24,7 +23,6 @@ export default async function HomePage() {
   const featured = await getCatalogPage({ marketId: market?.id ?? null, currency: market?.currency ?? null, pageSize: 4 });
 
   return <main id="main-content" tabIndex={-1} className="look-home min-h-screen overflow-clip">
-    <StoreHeader />
     <CampaignCover />
     <section className="journal-intro">
       <h2>Clothing to wear, prints to live with <span>and objects to carry. Independent design from the byphixel studio.</span></h2>
@@ -61,12 +59,5 @@ export default async function HomePage() {
       <Link href="/shop" className="look-action"><i aria-hidden="true">✳</i><span>Shop now</span></Link>
       <p>Browse byphixel’s clothing, prints and objects. The shop serves India, with prices in INR.</p>
     </section>
-    <footer className="imprint studio-footer">
-      <Image className="imprint-shot first" src="/editorial/outerwear-campaign.jpg" width={220} height={220} alt="" />
-      <Image className="imprint-shot last" src="/editorial/parka.jpg" width={220} height={220} alt="" />
-      <div className="imprint-logo"><Image src="/brand/byphixel-logo.webp" width={1080} height={500} alt="byphixel" /></div>
-      <nav aria-label="Footer"><Link href="/about">About the studio</Link><Link href="/account">Your account</Link><Link href="/cart">Shopping bag</Link></nav>
-      <div className="footer-base"><span>© {new Date().getFullYear()} byphixel studio</span><a href="#main-content">Back to top ↑</a><span>India / INR</span></div>
-    </footer>
   </main>;
 }

@@ -4,14 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
-import { StoreHeader } from '@/components/store-header';
 import { ProductCard } from '@/components/product-card';
 import { AddToCart } from '@/components/add-to-cart';
 import { cloudinaryImageUrl } from '@/lib/cloudinary-url';
 import { getCatalogPage, getPublicProduct } from '@/modules/catalog/repository';
 import { getSelectedMarket } from '@/modules/markets/service';
 import { currencyFractionDigits, formatMoneyMinor } from '@/modules/pricing/money';
-import { StoreFooter } from '@/components/store-footer';
 
 type Props = { params: Promise<{ slug: string }> };
 async function getProduct(slug: string) {
@@ -41,7 +39,7 @@ export default async function ProductPage({ params }: Props) {
   const schema = { '@context': 'https://schema.org', '@type': 'Product', name: product.title, description: product.description, sku: product.variants[0]?.sku, image: product.media.map((media) => cloudinaryImageUrl(media.publicId, 1200)).filter(Boolean), category: product.categories.map((category) => category.name).join(', '), ...(price !== null && currency ? { offers: { '@type': 'Offer', price: (price / (10 ** digits)).toFixed(digits), priceCurrency: currency, availability: product.variants.some((variant) => (variant.availableQuantity ?? 0) > 0) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: `${siteUrl}/products/${product.slug}` } } : {}) };
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   const json = JSON.stringify(schema).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
-  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-paper"><StoreHeader returnTo={`/products/${product.slug}`} />
+  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-paper">
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: json }} />
     <div className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10"><p className="mb-7 text-xs text-muted"><Link href="/shop" className="hover:text-accent">Shop</Link> / {product.categories[0] && <>{product.categories[0].name} / </>}{product.title}</p>
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12"><section aria-label="Product images" className="grid grid-cols-2 gap-2 lg:col-span-7">{product.media.length ? product.media.map((media) => { const source = cloudinaryImageUrl(media.publicId, 1200); return source ? <figure key={media.id} className={`relative overflow-hidden rounded-xl bg-surface ${media.id === hero?.id ? 'col-span-2 aspect-[4/5] md:aspect-[5/4]' : 'aspect-square'}`}><Image src={source} alt={media.altText} fill priority={media.id === hero?.id} sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" /></figure> : null; }) : <div className="pixel-grid col-span-2 flex aspect-[4/5] items-end border border-line p-6 md:aspect-[5/4]"><span className="pixel-label text-xs uppercase text-accent">Byphixel / {product.productType}</span></div>}</section>
@@ -53,6 +51,5 @@ export default async function ProductPage({ params }: Props) {
           <Link href="/shop" className="mt-5 inline-flex border-b border-line pb-1 text-xs text-muted hover:text-accent">Continue exploring</Link>
         </section></div></div>
     {related && related.items.filter((item) => item.slug !== product.slug).length > 0 && <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10"><div className="mb-7 flex items-end justify-between border-b border-line pb-4"><div><p className="pixel-label mb-3 text-[10px] uppercase text-accent">More from {product.categories[0]?.name}</p><h2 className="text-2xl md:text-3xl">Keep exploring.</h2></div><Link href={`/shop/${product.categories[0].slug}` as Route} className="text-xs text-muted hover:text-accent">View collection ↗</Link></div><div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{related.items.filter((item) => item.slug !== product.slug).slice(0, 4).map((item) => <ProductCard key={item.id} item={item} />)}</div></section>}
-    <StoreFooter />
   </main>;
 }

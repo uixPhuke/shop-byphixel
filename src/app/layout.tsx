@@ -5,6 +5,8 @@ import { GeistMono } from 'geist/font/mono';
 import { GeistPixel } from 'geist/font/pixel/variable';
 import { GeistPixelSquare, GeistPixelGrid, GeistPixelCircle, GeistPixelTriangle, GeistPixelLine } from 'geist/font/pixel';
 import { GeistSerif, GeistSerifRegular, GeistSerifSquare, GeistSerifTriangle, GeistSerifHeart } from 'geist/font/serif';
+import { StoreHeader } from '@/components/store-header';
+import { StoreFooter } from '@/components/store-footer';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -21,7 +23,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en" data-scroll-behavior="smooth" className={fontClasses}>
       <body>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink">Skip to content</a>
+        <StoreHeader />
         {children}
+        <StoreFooter />
       </body>
     </html>
   );

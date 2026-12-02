@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { StoreHeader } from '@/components/store-header';
 import './studio.css';
 
 export const metadata: Metadata = {
@@ -18,7 +17,6 @@ const edits = [
 export default function AboutPage() {
   return <main id="main-content" tabIndex={-1} className="studio-book">
     <div className="book-cover">
-      <StoreHeader returnTo="/about" />
       <h1><span className="sr-only">The byphixel studio</span><Image src="/brand/byphixel-logo.webp" width={1080} height={500} alt="" loading="eager" /></h1>
       <div className="book-meta"><span>Independent design studio</span><a href="#studio-story">Read the studio notes ↓</a></div>
     </div>
@@ -45,9 +43,5 @@ export default function AboutPage() {
     <section id="studio-collection" className="book-collection"><header><h2>The studio edits</h2><Link href="/shop">View all objects ↗</Link></header>
       <div>{edits.map(edit => <Link key={edit.href} href={edit.href}><Image src={`/editorial/${edit.photo}`} width={500} height={560} sizes="(max-width: 650px) 65vw, 32vw" alt="" /><span>{edit.name} ↗</span></Link>)}</div>
     </section>
-    <footer className="book-footer"><nav aria-label="Studio footer"><Link href="/">Home</Link><Link href="/account">Account</Link><Link href="/cart">Bag</Link></nav>
-      <Link className="book-endlink" href="/shop">Explore<br />the shop ↗</Link>
-      <div className="book-meta"><span>© {new Date().getFullYear()} byphixel</span><a href="#main-content">Back to top ↑</a></div>
-    </footer>
   </main>;
 }

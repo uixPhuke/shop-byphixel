@@ -1,5 +1,3 @@
-import { StoreHeader } from '@/components/store-header';
-import { StoreFooter } from '@/components/store-footer';
 import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -22,7 +20,6 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
 
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-paper">
-      <StoreHeader returnTo="/account" />
       <div className="account-entry mx-auto grid max-w-6xl px-5 lg:grid-cols-2">
         <section className="self-center py-8 md:p-10">
           <h1 className="dot-display text-4xl md:text-6xl">Your account</h1>
@@ -60,7 +57,6 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         </div>
       </section>
       </div>
-      <StoreFooter />
     </main>
   );
 }
