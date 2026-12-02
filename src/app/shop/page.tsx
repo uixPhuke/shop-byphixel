@@ -81,7 +81,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           <p>{search && <>Results for “{search}”</>}</p>
           <Link className="py-2 underline underline-offset-4" href="/shop">Reset filters</Link>
         </div>}
-        {result.items.length ? <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
+        {result.items.length ? <div className="shop-piece-grid grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3">
           {result.items.map(item => <ProductCard key={item.id} item={item} />)}
         </div> : <div className="catalog-empty">
           <div className="catalog-print"><Image src="/editorial/print.webp" alt="" fill sizes="(max-width: 700px) 100vw, 36vw" className="object-cover" /></div>

@@ -24,12 +24,12 @@ export async function AuthScreen({ searchParams, register = false }: AuthPagePro
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="commerce-page min-h-screen bg-ink text-paper">
+    <main id="main-content" tabIndex={-1} className="commerce-page auth-page min-h-screen">
       <div className="account-entry mx-auto grid max-w-6xl px-5 lg:grid-cols-2">
         <section className="account-cover">
           <Image src="/editorial/motion.jpg" alt="" fill sizes="(max-width:1023px) 100vw, 50vw" className="object-cover" />
           <h1 className="dot-display text-4xl md:text-6xl">Your account</h1>
-          <p className="mt-4 text-sm text-muted">Track orders and manage your delivery addresses.</p>
+          <p className="mt-4 text-sm text-muted">Your orders, addresses and studio finds in one place.</p>
         </section>
       <section className="flex items-center justify-center border-t border-line px-5 py-14 lg:border-l lg:border-t-0 md:px-10">
         <div className="w-full max-w-md">
@@ -38,7 +38,7 @@ export async function AuthScreen({ searchParams, register = false }: AuthPagePro
             <Link aria-current={!register ? 'page' : undefined} href={{ pathname: '/sign-in', query: params.next ? { next: params.next } : {} }}>Sign in</Link>
             <Link aria-current={register ? 'page' : undefined} href={{ pathname: '/sign-up', query: params.next ? { next: params.next } : {} }}>Create account</Link>
           </nav>}
-          <h2 className="mb-3 text-3xl tracking-tight">{signedIn ? 'You’re signed in.' : register ? 'Create your account.' : 'Welcome back.'}</h2>
+          <h2 className="mb-3 text-3xl tracking-tight">{signedIn ? 'You’re signed in.' : register ? 'Create your account.' : 'Sign in.'}</h2>
           {signedIn ? (
             <form action="/api/auth/sign-out" method="post" className="mt-8">
               <button className="w-full bg-accent px-5 py-4 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover">Sign out</button>

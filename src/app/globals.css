@@ -310,3 +310,58 @@ main [role=alert] { border-inline-start: 3px solid currentColor; padding-inline-
   .commerce-page .account-cover { min-height: 180px; }
   .commerce-page .account-entry > section + section { padding: 25px 20px; }
 }
+
+/* The shared navigation sits above the bottom safe area. */
+body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+html { scroll-padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
+.store-mast { position: fixed; top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 20px); padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--ink); box-shadow: 0 5px 22px #0006; }
+.store-mast[data-hidden=true]:not(:focus-within) { transform: translateY(calc(100% + 32px + env(safe-area-inset-bottom))); }
+.store-menu,#dock-destinations { display: flex; align-items: center; gap: 3px; }
+.store-menu .menu-logo { padding-inline: 10px; }
+.store-menu .menu-logo img { width: 58px; }
+#dock-destinations a:not(.menu-account) { border-radius: 3px; padding-inline: 18px; background: var(--surface); }
+#dock-destinations a:not(.menu-account):hover { background: var(--surface); color: var(--accent); text-decoration: underline; }
+.store-menu .menu-account,.store-menu .menu-account:hover { background: var(--accent); color: var(--ink); }
+.store-menu .menu-account { margin-inline: 4px; }
+.dock-toggle { display: none; }
+@media (max-width: 650px) {
+  .store-mast[data-hidden=true]:not(:focus-within) { transform: none; }
+  .dock-toggle { display: flex; align-items: center; gap: 1rem; min-height: 44px; padding-inline: 14px; background: var(--surface); border-radius: 3px; }
+  #dock-destinations { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 5px); padding: 5px; background: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+  [data-expanded=true] #dock-destinations { display: grid; }
+  #dock-destinations a { justify-content: start; }
+}
+.auth-page { padding: clamp(24px,6vw,90px) 4%; display: grid; align-items: center; background: color-mix(in srgb,var(--paper) 90%,var(--accent)); }
+.auth-page .account-entry { width: 100%; overflow: hidden; padding: 0; border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 48px #0001; }
+.auth-page .account-cover { color: var(--paper); min-height: clamp(440px,44vw,720px); }
+.auth-page .account-entry > section + section { background: var(--paper); color: var(--ink); border: 0; padding: clamp(28px,5vw,80px); color-scheme: light; }
+.auth-page .auth-modes { border-color: #b7bbb2; }
+.auth-page .auth-modes a,.auth-page section + section .text-muted { color: #474943; }
+.auth-page .auth-modes [aria-current] { color: var(--ink); }
+.auth-page form input:not([type=hidden]) { color: var(--ink); border-color: #90948a; background: transparent; }
+.auth-page input::placeholder { color: #585c54; }
+.auth-page a[href^="/api/auth/google"] { border-radius: 6px; border-color: #90948a; }
+.auth-page a[href^="/api/auth/google"]:hover { color: var(--ink); border-color: var(--ink); }
+.variant-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.variant-picker legend { margin-bottom: .65rem; font-size: .85rem; }
+.variant-picker label { position: relative; }
+.variant-picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.variant-picker span { display: block; padding: 12px 16px; border: 1px solid var(--line); }
+.variant-picker input:checked + span { background: var(--paper); color: var(--ink); }
+.variant-picker input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.variant-picker input:disabled + span { opacity: .55; }
+.bag-summary { border-top: 3px solid var(--accent); background: var(--surface); }
+.bag-layout article { border-width: 0 0 1px; background: transparent; }
+.bag-layout article a:first-child { border-radius: 6px; }
+@media (max-width: 1023px) {
+  .auth-page .account-cover { min-height: 180px; }
+  .auth-page .account-entry > section + section { padding: 25px 20px; }
+}
+
+.tile-type { margin-bottom: .45rem; font: .65rem var(--font-geist-mono),monospace; text-transform: uppercase; letter-spacing: .08em; }
+.shop-piece-grid .product-tile { border-radius: 3px 3px 12px 12px; }
+.shop-piece-grid .product-tile h3 { font-size: clamp(1rem,1.9vw,2rem); line-height: 1.06; }
+@media (min-width:960px) {
+  .shop-piece-grid .product-tile:first-child { grid-column: span 2; }
+  .shop-piece-grid .product-tile:first-child a > div:first-child { aspect-ratio: 1.65; }
+}
