@@ -1,33 +1,53 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { StoreHeader } from '@/components/store-header';
-import { StoreFooter } from '@/components/store-footer';
+import './studio.css';
 
 export const metadata: Metadata = {
   title: 'About the studio',
   description: 'Meet the ideas and visual language behind objects from byphixel.',
 };
 
+const edits = [
+  { name: 'Clothing', href: '/shop?type=apparel', photo: 'parka.jpg' },
+  { name: 'Prints & posters', href: '/shop?type=poster', photo: 'print.webp' },
+  { name: 'Accessories', href: '/shop?type=accessory', photo: 'style.webp' },
+] as const;
+
 export default function AboutPage() {
-  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-paper">
-    <StoreHeader returnTo="/about" />
-    <section className="mx-auto grid max-w-[1440px] gap-12 px-5 pb-20 pt-10 md:grid-cols-12 md:gap-8 md:px-10 md:pb-28 md:pt-16">
-      <div className="md:col-span-8">
-        <p className="pixel-label mb-5 text-[10px] uppercase text-accent">Byphixel / The studio</p>
-        <h1 className="dot-display max-w-4xl text-5xl leading-[0.98] tracking-tight md:text-8xl">Design for the things that stay with you.</h1>
-      </div>
-      <div className="pixel-art-panel relative rounded-xl flex min-h-72 items-end overflow-hidden border border-line p-6 md:col-span-4 md:min-h-[360px]">
-        <div aria-hidden="true" className="pixel-art-sun" />
-        <div aria-hidden="true" className="pixel-art-step absolute bottom-14 right-8" />
-        <p className="pixel-label relative z-10 max-w-36 text-[10px] uppercase leading-5 text-paper">A small signal in a noisy world.</p>
-      </div>
-      <div className="md:col-start-2 md:col-span-7">
-        <p className="text-lg leading-8 text-paper md:text-2xl md:leading-10">The byphixel shop carries the studio’s visual language into physical form: wearable pieces, prints, accessories, and objects made to find a place in everyday life.</p>
-        <p className="mt-6 max-w-2xl text-sm leading-7 text-muted">Each release is an invitation to look a little closer. Clear shapes, considered details, and a pixel-sized sense of play sit beside the things you use, keep, and return to.</p>
-        <Link href="/shop" className="mt-9 inline-flex items-center gap-3 border-b border-accent pb-3 text-xs uppercase tracking-[0.12em] hover:text-accent">Explore the collection <span aria-hidden="true">↗</span></Link>
-      </div>
-      <aside className="h-fit border border-line bg-surface p-5 md:col-span-3 md:col-start-10 md:mt-4 md:p-6"><p className="pixel-label text-[10px] uppercase text-accent">Currently</p><p className="mt-4 text-sm leading-6">The shop is opening with an India-only release. Prices are set in INR.</p><p className="mt-3 text-xs leading-5 text-muted">More places and new forms will follow as the studio grows.</p></aside>
+  return <main id="main-content" tabIndex={-1} className="studio-book">
+    <div className="book-cover">
+      <StoreHeader returnTo="/about" />
+      <h1><span className="sr-only">The byphixel studio</span><Image src="/brand/byphixel-logo.webp" width={1080} height={500} alt="" loading="eager" /></h1>
+      <div className="book-meta"><span>Independent design studio</span><a href="#studio-story">Read the studio notes ↓</a></div>
+    </div>
+    <div className="book-band"><span>From pixel to object</span></div>
+    <section className="book-poster" aria-label="Studio campaign">
+      <Image src="/editorial/outerwear-campaign.jpg" fill sizes="100vw" alt="A model adjusting an ice-blue hood under studio lights" />
+      <span className="book-tab">Campaign / Clothing</span>
+      <h2>In<br />motion.</h2>
     </section>
-    <StoreFooter />
+    <section id="studio-story" className="book-story book-paper">
+      <nav aria-label="Studio page sections"><a href="#studio-study">Image studies</a><a href="#studio-collection">Shop the edits ↗</a></nav>
+      <div className="book-count"><strong>04</strong><span>Shop departments</span></div>
+      <div className="book-story-copy"><p>Studio notes</p><h2>Clothing to wear.<br />Prints to live with.<br />Objects to keep.</h2>
+      <p>We carry the studio’s pixel language into physical form through clothing, print and accessories, and back to the screen through digital work.</p></div>
+    </section>
+    <section id="studio-study" className="book-study book-paper" aria-labelledby="study-title">
+      <h2 id="study-title">Image studies</h2>
+      <figure><Image src="/editorial/motion.jpg" width={510} height={510} alt="A white jacket in motion, seen from the side" /><figcaption>01 / Movement</figcaption></figure>
+      <figure><Image src="/editorial/parka.jpg" width={510} height={510} alt="Back view of a pale blue parka" /><figcaption>02 / Silhouette</figcaption></figure>
+    </section>
+    <dl className="book-facts"><div><dt>Launch market</dt><dd>India</dd></div><div><dt>Shop currency</dt><dd>INR</dd></div></dl>
+    <section className="book-statement book-paper"><h2>Clear shapes.<br /><span>Considered details.</span></h2>
+      <p>Each release is an invitation to look a little closer at the things you use, keep, and return to.</p></section>
+    <section id="studio-collection" className="book-collection"><header><h2>The studio edits</h2><Link href="/shop">View all objects ↗</Link></header>
+      <div>{edits.map(edit => <Link key={edit.href} href={edit.href}><Image src={`/editorial/${edit.photo}`} width={500} height={560} sizes="(max-width: 650px) 65vw, 32vw" alt="" /><span>{edit.name} ↗</span></Link>)}</div>
+    </section>
+    <footer className="book-footer"><nav aria-label="Studio footer"><Link href="/">Home</Link><Link href="/account">Account</Link><Link href="/cart">Bag</Link></nav>
+      <Link className="book-endlink" href="/shop">Explore<br />the shop ↗</Link>
+      <div className="book-meta"><span>© {new Date().getFullYear()} byphixel</span><a href="#main-content">Back to top ↑</a></div>
+    </footer>
   </main>;
 }
