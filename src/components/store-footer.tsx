@@ -24,7 +24,7 @@ export function StoreFooter() {
         ))}
       </div>
       <div className="footer-signature" aria-hidden="true" />
-      <div className="footer-base"><span>© {new Date().getFullYear()} byphixel studio</span><a href="#site-header">Back to top ↑</a></div>
+      <div className="footer-base"><span>© {new Date().getFullYear()} byphixel studio</span><a href="#page-top">Back to top ↑</a></div>
     </footer>
   );
 }

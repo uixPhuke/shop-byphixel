@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -19,15 +20,16 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-paper">
+    <main id="main-content" tabIndex={-1} className="commerce-page min-h-screen bg-ink text-paper">
       <div className="account-entry mx-auto grid max-w-6xl px-5 lg:grid-cols-2">
-        <section className="self-center py-8 md:p-10">
+        <section className="account-cover">
+          <Image src="/editorial/motion.jpg" alt="" fill sizes="(max-width:1023px) 100vw, 50vw" className="object-cover" />
           <h1 className="dot-display text-4xl md:text-6xl">Your account</h1>
           <p className="mt-4 text-sm text-muted">Track orders and manage your delivery addresses.</p>
         </section>
       <section className="flex items-center justify-center border-t border-line px-5 py-14 lg:border-l lg:border-t-0 md:px-10">
         <div className="w-full max-w-md">
-          <p className="pixel-label mb-3 text-[10px] uppercase text-accent">Account</p>
+
           <h2 className="mb-3 text-3xl tracking-tight">{signedIn ? 'You’re signed in.' : 'Welcome back.'}</h2>
           {signedIn ? (
             <form action="/api/auth/sign-out" method="post" className="mt-8">
@@ -35,9 +37,9 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
             </form>
           ) : (
             <>
-              <p className="mb-8 text-sm leading-6 text-muted">Sign in to keep your finds close. </p>
+
               {params.message && messages[params.message] && <p role="status" className="mb-5 border border-line bg-surface px-4 py-3 text-sm text-paper">{messages[params.message]}</p>}
-              <a href={`/api/auth/google?next=${encodeURIComponent(params.next ?? '/')}`} className="mb-6 flex w-full items-center justify-center border border-line px-5 py-3.5 text-sm transition-colors hover:border-accent hover:text-accent focus-visible:border-accent">Continue with Google <span aria-hidden="true" className="ml-2">↗</span></a>
+              <a href={`/api/auth/google?next=${encodeURIComponent(params.next ?? '/')}`} className="mt-6 mb-6 flex w-full items-center justify-center border border-line px-5 py-3.5 text-sm transition-colors hover:border-accent hover:text-accent focus-visible:border-accent">Continue with Google <span aria-hidden="true" className="ml-2">↗</span></a>
               <div className="mb-6 flex items-center gap-4 text-[10px] uppercase tracking-[0.14em] text-muted"><span className="h-px flex-1 bg-line" />or use email<span className="h-px flex-1 bg-line" /></div>
               <form action="/api/auth/email" method="post" className="space-y-4">
                 <input type="hidden" name="next" value={params.next ?? '/'} />

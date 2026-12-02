@@ -50,7 +50,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
     emptyDescription = 'Explore the full collection while this selection is being prepared.';
   }
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-ink text-paper">
+    <main id="main-content" tabIndex={-1} className="commerce-page min-h-screen bg-ink text-paper">
       <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-8 md:px-10">
         <header className="catalog-heading"><h1>{title}</h1><span className="pixel-label">{result.total} {result.total === 1 ? 'piece' : 'pieces'}</span></header>
         <nav aria-label="Product types" className="catalog-tabs">
