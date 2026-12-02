@@ -22,11 +22,12 @@ export function CampaignCover() {
       <Link href="/shop?type=apparel">Clothing</Link><Link href="/shop?type=poster">Prints &amp; posters</Link>
       <Link href="/shop?type=accessory">Accessories</Link><Link href="/shop">All objects</Link>
     </nav>
+    <span className="cover-department">{current.label}</span>
     <Link className="look-action" href={current.href}><i aria-hidden="true">✳</i><span>Shop now</span></Link>
     <button className="look-next" type="button" onClick={() => setIndex(nextIndex)} aria-label={`Show next campaign: ${next.label}`}>
       <Image width={180} height={110} src={next.image} alt="" />
       <span>0{index + 1} / 02 <b aria-hidden="true">→</b></span>
     </button>
-    <p key={current.label} className="look-headline" aria-live="polite">{current.lines[0]}<br />{current.lines[1]}</p>
+    <p key={current.label} className="look-headline" aria-live="polite"><small>/ 0{index + 1}</small>{current.lines[0]}<br />{current.lines[1]}</p>
   </section>;
 }
