@@ -1,4 +1,4 @@
-.studio-book { --sheet: #f0f0ea; --mark: #a3f8bd; background: #111315; color: #fafafa; }
+.studio-book { --sheet: var(--paper); --mark: var(--accent); background: var(--ink); color: var(--paper); }
 .studio-book :is(h2,strong,dd) { letter-spacing: -.067em; line-height: .95; }
 .studio-book a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .book-cover,.book-story,.book-statement,.book-collection,.book-footer { display: flex; flex-direction: column; justify-content: space-between; padding: 4vw 5%; }
@@ -8,16 +8,16 @@
 .book-meta,.book-cover nav,.book-story nav,.book-collection header,.book-footer nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .book-meta,.book-tab,.book-story nav,.book-study figcaption,.book-facts dt { font: .78rem var(--font-geist-mono),monospace; }
 .book-meta a,.book-story nav a,.book-footer nav a { padding-block: 12px; }
-.book-band { min-height: 8.6vw; display: flex; align-items: center; gap: 4%; padding-inline: 5%; background: var(--mark); color: #101512; font-size: clamp(1rem,2.7vw,3.5rem); letter-spacing: -.05em; }
+.book-band { min-height: 8.6vw; display: flex; align-items: center; gap: 4%; padding-inline: 5%; background: var(--mark); color: var(--ink); font-size: clamp(1rem,2.7vw,3.5rem); letter-spacing: -.05em; }
 .book-band::after { content: ''; height: 1px; background: currentColor; flex: 1; }
 .book-poster { position: relative; isolation: isolate; min-height: 86.6vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 5%; }
 .book-poster img { object-fit: cover; object-position: 55% center; z-index: -2; }
-.book-poster::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#09132699,transparent 48%); z-index: -1; }
-.book-tab { color: #14221b; background: var(--mark); padding: .7rem 1rem; }
+.book-poster::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#00000099,transparent 48%); z-index: -1; }
+.book-tab { color: var(--ink); background: var(--mark); padding: .7rem 1rem; }
 .book-poster h2 { font-size: clamp(5rem,16vw,20rem); font-weight: 500; }
-.book-paper,.book-facts { background-color: var(--sheet); color: #171a19; }
-.book-paper { background-image: linear-gradient(90deg,transparent calc(75% - 1px),#172c2218 75%,transparent calc(75% + 1px)); }
-.book-story { min-height: 84vw; border-bottom: 1px solid #bdc4bf; }
+.book-paper,.book-facts { background-color: var(--sheet); color: var(--ink); }
+.book-paper { background-image: linear-gradient(90deg,transparent calc(75% - 1px),#00000018 75%,transparent calc(75% + 1px)); }
+.book-story { min-height: 84vw; border-bottom: 1px solid var(--muted); }
 .book-count { display: flex; align-items: baseline; gap: 2vw; align-self: flex-end; }
 .book-count strong { font-size: clamp(7rem,19vw,24rem); font-weight: 500; }
 .book-story h2,.book-statement h2,.book-collection h2 { font-size: clamp(2.5rem,6vw,8rem); font-weight: 500; }
@@ -28,7 +28,7 @@
 .book-study img { width: 100%; height: auto; object-fit: cover; border-radius: 16px; }
 .book-study figure:first-of-type img { border-radius: 40% 2% 40% 2%; }
 .book-study figcaption { margin-top: .8rem; }
-.book-facts { display: flex; justify-content: space-around; align-items: center; gap: 1rem; min-height: 12vw; border-block: 1px solid #bdc4bf; }
+.book-facts { display: flex; justify-content: space-around; align-items: center; gap: 1rem; min-height: 12vw; border-block: 1px solid var(--muted); }
 .book-facts div { display: flex; align-items: center; gap: 1rem; }
 .book-facts dd { font-size: clamp(2rem,4.7vw,6rem); }
 .book-statement { min-height: 43vw; justify-content: center; }
@@ -39,7 +39,7 @@
 .book-collection > div img { width: 100%; aspect-ratio: .83; object-fit: cover; border-radius: 6px; }
 .book-collection > div a:nth-child(2) { align-self: end; }
 .book-collection > div span { display: block; padding: 1rem 0; }
-.book-footer { min-height: 82vw; border-top: 1px solid #454947; background: linear-gradient(145deg,#131618 60%,#213b30); }
+.book-footer { min-height: 82vw; border-top: 1px solid var(--line); background: linear-gradient(145deg,var(--ink) 60%,var(--line)); }
 .book-endlink { align-self: flex-start; font-size: clamp(4rem,13vw,16rem); line-height: .91; letter-spacing: -.08em; color: var(--mark); }
 @media (max-width: 650px) {
   .book-cover { min-height: 58vw; }.book-cover h1 img { width: 80%; }
@@ -63,11 +63,11 @@
 .studio-folio { display: flex; justify-content: space-between; gap: 16px; align-items: center; font: .75rem var(--font-geist-mono), monospace; text-transform: uppercase; }
 .studio-folio::before { content: ''; width: 2rem; border-top: 3px solid currentColor; }
 .studio-folio span:last-child { margin-left: auto; }
-.book-paper { background-image: radial-gradient(ellipse at 75% 50%, transparent 50%, #172c221c calc(50% + 1px), transparent calc(50% + 2px)),linear-gradient(90deg,transparent calc(75% - 1px),#172c2218 75%,transparent calc(75% + 1px)); }
+.book-paper { background-image: radial-gradient(ellipse at 75% 50%, transparent 50%, #0000001c calc(50% + 1px), transparent calc(50% + 2px)),linear-gradient(90deg,transparent calc(75% - 1px),#00000018 75%,transparent calc(75% + 1px)); }
 .study-faces { display: flex; align-items: center; padding-left: 8px; }
 .study-faces img { width: clamp(40px,5vw,72px); height: auto; border-radius: 50%; margin-left: -8px; border: 2px solid var(--sheet); }
 .folio-mark { display: block; margin-bottom: 1rem; font: .75rem var(--font-geist-mono),monospace; letter-spacing: .06em; }
-.studio-colophon { min-height: 82vw; padding: 5vw; display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid #657067; background: radial-gradient(ellipse at 30% 45%,#26372e, #101413 60%); }
+.studio-colophon { min-height: 82vw; padding: 5vw; display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 30% 45%,var(--line), var(--ink) 60%); }
 .closing-portrait { display: flex; align-items: center; gap: 1.5rem; }
 .closing-portrait img { width: clamp(72px,10vw,155px); height: auto; border-radius: 50%; }
 .closing-portrait a { text-decoration: underline; text-underline-offset: .3rem; }

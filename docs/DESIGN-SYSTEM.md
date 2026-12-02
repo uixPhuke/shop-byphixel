@@ -21,20 +21,20 @@ Never stretch the logo. Preserve its aspect ratio and provide enough clear space
 
 ## 3. Color tokens
 
-Use midnight navy for the canvas, slate for raised surfaces, and acid lime for action accents. Campaign photography uses cool blue studio light. Preserve the original colors of product photographs so buyers can compare variants.
+Use black for the canvas, Soft Ivory Mist (#FAFFF3) for text and light panels, and Creamy Dawn (#C0F53D) for actions. Secondary tones mix ivory with black. Preserve the original colors of product photographs so buyers can compare variants.
 
 ```css
 :root {
-  --ink: #141822;
-  --surface: #202635;
-  --accent: #e4ff53;
-  --accent-hover: #eefca7;
-  --paper: #f5f5f5;
-  --mist: #e7e7e7;
-  --muted: #bbc1ce;
-  --line: #424b5d;
-  --danger: #eeeeee;
-  --success: #cecece;
+  --ink: #000000;
+  --surface: #191A18;
+  --accent: #C0F53D;
+  --accent-hover: #D2F877;
+  --paper: #FAFFF3;
+  --mist: #E6EBDF;
+  --muted: #B7BBB2;
+  --line: #474943;
+  --danger: #FAFFF3;
+  --success: #C0F53D;
 }
 ```
 

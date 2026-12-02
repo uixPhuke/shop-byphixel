@@ -52,7 +52,11 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   return (
     <main id="main-content" tabIndex={-1} className="commerce-page min-h-screen bg-ink text-paper">
       <section className="mx-auto max-w-[1440px] px-5 pb-20 pt-8 md:px-10">
-        <header className="catalog-heading"><h1>{title}</h1><span className="pixel-label">{result.total} {result.total === 1 ? 'piece' : 'pieces'}</span></header>
+        <header className="catalog-heading shop-cover">
+          <div><h1>{title}</h1><p>{result.total} {result.total === 1 ? 'piece' : 'pieces'}</p></div>
+          <Image src={productType === 'poster' ? '/editorial/print.webp' : '/editorial/motion.jpg'} alt="" width={510} height={510} sizes="(max-width:640px) 28vw, 25vw" />
+        </header>
+        <div className="shop-toolbar">
         <nav aria-label="Product types" className="catalog-tabs">
           {[{ value: '', label: 'All objects' }, ...productTypes].map(({ value, label }) => {
             const active = value === (productType ?? '');
@@ -69,6 +73,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           <CatalogSortDropdown key={JSON.stringify([sort, search, productType, params.category, page])} initial={sort} />
           <button className="rounded-md bg-paper px-5 py-3 text-sm font-medium text-ink hover:bg-accent-hover">Apply</button>
         </form>
+        </div>
         {categories.length > 0 && <nav aria-label="Collections" className="mb-6 flex flex-wrap gap-4 text-sm">
           {categories.map(category => <Link key={category.id} className="py-2 underline underline-offset-4" href={`/shop/${category.slug}`}>{category.name}</Link>)}
         </nav>}

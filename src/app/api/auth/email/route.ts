@@ -17,17 +17,31 @@ export async function POST(request: NextRequest) {
     intent: form.get('intent'),
     returnTo: form.get('next'),
   });
-  if (!parsed.success) return NextResponse.redirect(appUrl('/sign-in?message=invalid-request'), 303);
-  if (!await enforceRateLimit(identityRateKey('auth-email', parsed.data.email), 8, 900)) return NextResponse.redirect(appUrl('/sign-in?message=try-later'), 303);
+  const formPage = form.get('intent') === 'sign-up' ? '/sign-up' : '/sign-in';
+  const destination = form.get('next');
+  const returnTo = safeReturnPath(typeof destination === 'string' ? destination : undefined);
+  function feedback(message: string, path = formPage) {
+    const url = appUrl(path);
+    url.searchParams.set('message', message);
+    url.searchParams.set('next', returnTo);
+    return NextResponse.redirect(url, 303);
+  }
+  if (!parsed.success) return feedback('invalid-request');
+  if (!await enforceRateLimit(identityRateKey('auth-email', parsed.data.email), 8, 900)) return feedback('try-later');
 
-  const { email, password, intent } = parsed.data;
-  const returnTo = safeReturnPath(parsed.data.returnTo);
-  const response = NextResponse.redirect(appUrl(intent === 'sign-up' ? '/sign-in?message=check-email' : returnTo), 303);
-  const supabase = createSupabaseRouteClient(request, response);
-  const result = intent === 'sign-up'
-    ? await supabase.auth.signUp({ email: email.trim().toLowerCase(), password, options: { emailRedirectTo: appUrl('/auth/callback').toString() } })
-    : await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
-
-  if (result.error) return NextResponse.redirect(appUrl('/sign-in?message=auth-failed'), 303);
-  return response;
+  const { password, intent } = parsed.data;
+  const email = parsed.data.email.trim().toLowerCase();
+  const response = intent === 'sign-up' ? feedback('check-email', '/sign-in') : NextResponse.redirect(appUrl(returnTo), 303);
+  try {
+    const supabase = createSupabaseRouteClient(request, response);
+    const callback = appUrl('/auth/callback');
+    callback.searchParams.set('next', returnTo);
+    const result = intent === 'sign-up'
+      ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: callback.toString() } })
+      : await supabase.auth.signInWithPassword({ email, password });
+    if (result.error) return feedback('auth-failed');
+    return response;
+  } catch {
+    return feedback('email-unavailable');
+  }
 }

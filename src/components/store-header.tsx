@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
-const sectionAliases: Record<string, string | undefined> = { products: 'shop', 'sign-in': 'account' };
+const sectionAliases: Record<string, string | undefined> = { products: 'shop', 'sign-in': 'account', 'sign-up': 'account' };
 
 export function StoreHeader() {
   const pathname = usePathname();
@@ -33,7 +33,7 @@ export function StoreHeader() {
   const section = pathname.split('/')[1];
   const activeSection = sectionAliases[section] ?? section;
   const links = [
-    ['/shop', 'Shop'], ['/about', 'Studio'], ['/account', 'Account'], ['/cart', 'Bag'],
+    ['/shop', 'Shop'], ['/about', 'Studio'], ['/cart', 'Bag'], ['/account', 'Account'],
   ] as const;
   return (
     <header ref={header} id="site-header" className="store-mast" tabIndex={-1}>
@@ -42,8 +42,8 @@ export function StoreHeader() {
           <Image src="/brand/byphixel-logo.webp" alt="" width={1080} height={500} priority />
         </Link>
         {links.map(([href, label]) => (
-          <Link key={href} href={href} aria-current={pathname === href ? 'page' : href === `/${activeSection}` ? 'location' : undefined} className={href === '/cart' ? 'menu-bag' : undefined}>
-            {label}
+          <Link key={href} href={href} aria-current={pathname === href ? 'page' : href === `/${activeSection}` ? 'location' : undefined} className={href === '/account' ? 'menu-account' : undefined}>
+            {href === '/account' ? <><span aria-hidden="true" className="account-glyph" /><span className="sr-only">{label}</span></> : label}
           </Link>
         ))}
       </nav>
