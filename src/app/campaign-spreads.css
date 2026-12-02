@@ -1,5 +1,3 @@
-/* Wide layouts follow the proportions of the supplied long-form campaign. */
-@media (min-width: 701px) { .look-home .look-cover { min-height: 83vw; } }
 .journal-intro,.number-spread,.series-index,.last-call,.imprint { padding-inline: 4.4%; }
 .journal-intro,.number-spread,.release-spread,.series-index,.last-call,.imprint { position: relative; }
 .journal-intro { padding-block: 6vw 3vw; min-height: 36vw; display: grid; grid-template-columns: 2.5fr 1fr; gap: 4vw; align-items: start; }
