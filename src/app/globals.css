@@ -417,3 +417,6 @@ html { scroll-padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
  .bag-layout article > div:first-child > a { width: 80px; }
  .product-detail { padding-top: 20px; }
 }
+
+#dock-destinations a[aria-current],
+#dock-destinations a[aria-current]:hover { background: var(--accent); color: var(--ink); text-decoration: none; }
