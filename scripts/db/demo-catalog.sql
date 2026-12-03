@@ -1,5 +1,8 @@
 -- Load into the local Compose database with psql -v ON_ERROR_STOP=1.
 BEGIN;
+-- Preview-only coupon for testing the local shopping journey.
+INSERT INTO discount_codes (code,type,value,currency,active)
+VALUES ('STUDIO10','percentage',1000,'INR',true) ON CONFLICT (code) DO NOTHING;
 INSERT INTO markets (code,name,currency,countries,status)
 VALUES ('IN','India','INR','["IN"]','active') ON CONFLICT (code) DO NOTHING;
 

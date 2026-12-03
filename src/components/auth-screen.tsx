@@ -34,10 +34,6 @@ export async function AuthScreen({ searchParams, register = false }: AuthPagePro
       <section className="flex items-center justify-center border-t border-line px-5 py-14 lg:border-l lg:border-t-0 md:px-10">
         <div className="w-full max-w-md">
 
-          {!signedIn && <nav className="auth-modes" aria-label="Account access">
-            <Link aria-current={!register ? 'page' : undefined} href={{ pathname: '/sign-in', query: params.next ? { next: params.next } : {} }}>Sign in</Link>
-            <Link aria-current={register ? 'page' : undefined} href={{ pathname: '/sign-up', query: params.next ? { next: params.next } : {} }}>Create account</Link>
-          </nav>}
           <h2 className="mb-3 text-3xl tracking-tight">{signedIn ? 'You’re signed in.' : register ? 'Create your account.' : 'Sign in.'}</h2>
           {signedIn ? (
             <form action="/api/auth/sign-out" method="post" className="mt-8">
@@ -46,6 +42,7 @@ export async function AuthScreen({ searchParams, register = false }: AuthPagePro
           ) : (
             <>
 
+              <p className="auth-intro">{register ? "A place for your next favourite find." : "Welcome back. Your studio finds are waiting."}</p>
               {params.message && messages[params.message] && <p role="status" className="mb-5 border border-line bg-surface px-4 py-3 text-sm text-paper">{messages[params.message]}</p>}
               <a href={`/api/auth/google?next=${encodeURIComponent(params.next ?? '/')}`} className="mt-6 mb-6 flex w-full items-center justify-center border border-line px-5 py-3.5 text-sm transition-colors hover:border-accent hover:text-accent focus-visible:border-accent">Continue with Google <span aria-hidden="true" className="ml-2">↗</span></a>
               <div className="mb-6 flex items-center gap-4 text-[10px] uppercase tracking-[0.14em] text-muted"><span className="h-px flex-1 bg-line" />or use email<span className="h-px flex-1 bg-line" /></div>
@@ -58,6 +55,7 @@ export async function AuthScreen({ searchParams, register = false }: AuthPagePro
                 <input type="hidden" name="intent" value={register ? 'sign-up' : 'sign-in'} />
                 <button className="auth-submit" type="submit">{register ? 'Create account' : 'Sign in'} <span aria-hidden="true">↗</span></button>
               </form>
+              <p className="auth-switch">{register ? 'Already have an account? ' : 'Not registered yet? '}<Link href={{ pathname: register ? '/sign-in' : '/sign-up', query: params.next ? { next: params.next } : {} }}>{register ? 'Sign in' : 'Create an account'}</Link></p>
             </>
           )}
           <p className="mt-7 text-xs leading-5 text-muted">No account needed to browse or check out as a guest.</p>
