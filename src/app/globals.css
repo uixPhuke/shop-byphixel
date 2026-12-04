@@ -372,19 +372,6 @@ html { scroll-padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
 .auth-switch a { color: #000; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 .auth-page form input:not([type=hidden]) { border-radius: 8px; }
 .auth-page .auth-submit { margin-top: 26px; justify-content: center; gap: 16px; }
-.editions-grid-section { padding: clamp(64px,8vw,128px) 4%; background: var(--paper); color: var(--ink); }
-.editions-grid-section header { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
-.editions-grid-section header p { font-size: .75rem; margin-bottom: 20px; text-transform: uppercase; }
-.editions-grid-section h2 { font-size: clamp(2.5rem,6vw,6rem); line-height: .95; letter-spacing: -.065em; }
-.editions-grid-section header > a { flex-shrink: 0; font-size: .85rem; }
-.editions-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 48px 24px; }
-.edition-grid-image { position: relative; aspect-ratio: 5/4; overflow: hidden; border-radius: 8px; background: #ddd; }
-.edition-grid-image img { object-fit: cover; transition: transform 500ms ease; }
-.edition-grid-image > span { position: absolute; left: 18px; top: 18px; padding: 8px 12px; background: var(--paper); color: var(--ink); border-radius: 30px; font-size: .7rem; }
-.edition-grid-copy { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 8px; }
-.edition-grid-copy h3 { font-size: clamp(2rem,4vw,4rem); letter-spacing: -.06em; line-height: 1; }
-.edition-grid-copy span { display: grid; place-items: center; width: 44px; height: 44px; background: var(--accent); border-radius: 50%; }
-.edition-grid-card > p { color: #474943; font-size: .875rem; }
 .bag-layout { margin-top: 32px; }
 .bag-layout article { padding: 24px 0; }
 .bag-layout article > div:first-child { flex: 1 1 280px; }
@@ -408,11 +395,7 @@ html { scroll-padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
 .product-note summary::-webkit-details-marker { display: none; }
 .product-note p { color: var(--muted); line-height: 1.7; padding-bottom: 20px; }
 .collection-grid .product-tile { border-radius: 8px; overflow: hidden; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) { .edition-grid-card:hover img { transform: scale(1.035); } }
 @media (max-width:640px) {
- .editions-grid-section header { align-items: start; flex-direction: column; }
- .editions-grid { grid-template-columns: 1fr; gap: 32px; }
- .edition-grid-image { aspect-ratio: 4/5; }
  .bag-layout article > div:first-child > a { width: 80px; }
  .product-detail { padding-top: 20px; }
 }

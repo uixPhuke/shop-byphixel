@@ -1,5 +1,8 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 
 const editions = [
   { name: 'Layers', type: 'apparel', category: 'Clothing', photo: 'parka.jpg', detail: 'The studio wardrobe, in motion.' },
@@ -9,11 +12,18 @@ const editions = [
 ] as const;
 
 export function StudioEditions() {
-  return <section className="editions-grid-section" aria-labelledby="editions-heading">
-    <header><div><p>02 / Curated by the studio</p><h2 id="editions-heading">Studio editions.</h2></div><Link href="/shop">Explore all ↗</Link></header>
-    <div className="editions-grid">{editions.map((edit, index) => <Link key={edit.name} href={`/shop?type=${edit.type}`} className="edition-grid-card">
-      <div className="edition-grid-image"><Image src={`/editorial/${edit.photo}`} fill sizes="(max-width: 640px) 100vw, 50vw" alt="" /><span>{String(index + 1).padStart(2, '0')} / {edit.category}</span></div>
-      <div className="edition-grid-copy"><h3>{edit.name}</h3><span aria-hidden="true">↗</span></div><p>{edit.detail}</p>
-    </Link>)}</div>
+  const [selected, setSelected] = useState(0);
+  const edit = editions[selected];
+  return <section className="release-spread" aria-label="Studio edits">
+    <p className="spread-caption">Studio<br />edits <b>✳</b></p>
+    <h2 aria-live="polite">{edit.name}</h2>
+    <Link key={edit.name} href={`/shop?type=${edit.type}`} className="release-card">
+      <Image src={`/editorial/${edit.photo}`} width={360} height={400} alt="" />
+      <div><strong>{edit.category}</strong><p>{edit.detail}</p><small>Explore edit ↗</small></div>
+    </Link>
+    <nav className="release-picker" aria-label="Choose a studio edit">
+      {editions.map((item, i) => <button type="button" key={item.name} onClick={() => setSelected(i)}
+        aria-label={`Show ${item.name} edit`} aria-pressed={selected === i}>{String(i + 1).padStart(2, '0')}</button>)}
+    </nav>
   </section>;
 }
