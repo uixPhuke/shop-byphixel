@@ -11,10 +11,11 @@
 - [x] Provide a Docker Compose development stack for the storefront, PostgreSQL, and Redis.
 - [x] Add the supplied `logo.webp` to the brand assets. (1080×500 WebP with alpha, aspect ratio preserved.)
 - [ ] Confirm the supplied logo's usage rights before public launch.
-- [ ] Create Supabase project and separate development/production environments.
+- [ ] Create Supabase project and separate development/production environments. (The signed-in free organization has two unrelated projects; new byphixel projects need separate database credentials and a capacity/plan decision.)
 - [ ] Create Cloudinary product environment.
-- [ ] Create Redis/Upstash database.
-- [ ] Create Resend sending domain and Zoho Mail inbox.
+- [ ] Create Redis/Upstash database. (The signed-in Personal team already uses its one free-tier database for `turfx-redis`; a separate byphixel database requires a plan/billing decision. Do not reuse the unrelated database.)
+- [x] Create Resend sending domain. (`byphixel.com` is verified and ready to send in the existing Resend account; preview and production API keys still need to be separated.)
+- [ ] Create and verify a Zoho Mail business inbox.
 - [x] Connect GitHub and Vercel preview deployments. (The separate `shop-byphixel` Vercel project automatically built `phase0-preview-check` as a Ready Preview deployment; the storefront loaded at `https://shop-byphixel-git-phase0-preview-check-uixphukes-projects.vercel.app/`. Preview service credentials and catalog data remain to be configured.)
 
 ## Phase 1 — Foundation
