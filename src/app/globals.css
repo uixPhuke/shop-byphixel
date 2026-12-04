@@ -315,7 +315,7 @@ main [role=alert] { border-inline-start: 3px solid currentColor; padding-inline-
 body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 html { scroll-padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
 .store-mast { position: fixed; top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; width: max-content; max-width: calc(100vw - 20px); padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--ink); box-shadow: 0 5px 22px #0006; }
-.store-mast[data-hidden=true]:not(:focus-within) { transform: translateY(calc(100% + 32px + env(safe-area-inset-bottom))); }
+.store-mast[data-hidden=true]:not([data-expanded=true]):not(:focus-within) { transform: translateY(calc(100% + 32px + env(safe-area-inset-bottom))); }
 .store-menu,#dock-destinations { display: flex; align-items: center; gap: 3px; }
 .store-menu .menu-logo { padding-inline: 10px; }
 .store-menu .menu-logo img { width: 58px; }
@@ -325,7 +325,6 @@ html { scroll-padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
 .store-menu .menu-account { margin-inline: 4px; }
 .dock-toggle { display: none; }
 @media (max-width: 650px) {
-  .store-mast[data-hidden=true]:not(:focus-within) { transform: none; }
   .dock-toggle { display: flex; align-items: center; gap: 1rem; min-height: 44px; padding-inline: 14px; background: var(--surface); border-radius: 3px; }
   #dock-destinations { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 5px); padding: 5px; background: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
   [data-expanded=true] #dock-destinations { display: grid; }
