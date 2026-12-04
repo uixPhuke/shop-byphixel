@@ -11,7 +11,7 @@
 - [x] Provide a Docker Compose development stack for the storefront, PostgreSQL, and Redis.
 - [x] Add the supplied `logo.webp` to the brand assets. (1080×500 WebP with alpha, aspect ratio preserved.)
 - [ ] Confirm the supplied logo's usage rights before public launch.
-- [ ] Create Supabase project and separate development/production environments. (The signed-in free organization has two unrelated projects; new byphixel projects need separate database credentials and a capacity/plan decision.)
+- [ ] Create Supabase project and separate development/production environments. (Created a separate free `byphixel Commerce` organization; the Mumbai development project is prepared with automatic API grants off and RLS on. Database password creation and submission require owner entry, then a separate production project.)
 - [ ] Create Cloudinary product environment. (The signed-in account's single test environment contains unrelated assets and has reached its one-environment plan limit; use a separate byphixel account or increase capacity before connecting product media.)
 - [x] Create Redis/Upstash database. (`byphixel-preview` was created on the free tier in GCP Tokyo in the alternate account; keep production Redis separate and do not store its credentials in Git.)
 - [x] Create Resend sending domain. (`byphixel.com` is verified and ready to send in the existing Resend account; preview and production API keys still need to be separated.)
