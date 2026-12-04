@@ -4,7 +4,7 @@ Foundation for the byphixel store, built as a Next.js App Router modular monolit
 
 ## Local setup
 
-1. Use Node.js 20.9 or later and pnpm 11.25.0.
+1. Use Node.js 22.13 or later and pnpm 11.25.0.
 2. Copy `.env.example` to `.env.local` and fill in the development Supabase project values. Set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to render uploaded product images and the matching server-only Cloudinary API credentials to enable admin uploads.
 3. Run `pnpm install`, then `pnpm dev`.
 
