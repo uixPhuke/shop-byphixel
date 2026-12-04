@@ -15,7 +15,7 @@
 - [ ] Create Cloudinary product environment.
 - [ ] Create Redis/Upstash database.
 - [ ] Create Resend sending domain and Zoho Mail inbox.
-- [ ] Connect GitHub and Vercel preview deployments.
+- [x] Connect GitHub and Vercel preview deployments. (The separate `shop-byphixel` Vercel project automatically built `phase0-preview-check` as a Ready Preview deployment; the storefront loaded at `https://shop-byphixel-git-phase0-preview-check-uixphukes-projects.vercel.app/`. Preview service credentials and catalog data remain to be configured.)
 
 ## Phase 1 — Foundation
 
