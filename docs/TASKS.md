@@ -13,12 +13,12 @@
 - [ ] Confirm the supplied logo's usage rights before public launch.
 - [x] Create an isolated Supabase development project. (`byphixel Commerce` is a separate free organization; `byphixel-development` is Healthy in Mumbai, with automatic Data API grants off and default RLS on.)
 - [x] Create a separate Supabase production project. (`byphixel Production` contains the healthy project `byphixel@gmail.com's Project` at `https://ctlbsujgjgvujhrxudox.supabase.co`, isolated from development.)
-- [x] Create Cloudinary product environment. (Verified in the new isolated Cloudinary account; product environment cloud name is `as1g7hja`. Keep API credentials server-only and separate by environment.)
+- [x] Create Cloudinary product environment. (Verified in the new isolated Cloudinary account; product environment cloud name is `as1g7hja`. The cloud name is configured in Vercel Production; API key and secret still require secure entry from the Cloudinary API-keys screen.)
 - [x] Create Redis/Upstash database. (`byphixel-preview` was created on the free tier in GCP Tokyo in the alternate account; keep production Redis separate and do not store its credentials in Git.)
 - [x] Create Resend sending domain. (`byphixel.com` is verified and ready to send in the existing Resend account; preview and production API keys still need to be separated.)
 - [x] Identify the Zoho Mail business inbox and verify domain routing. (Owner supplied `contact@byphixel.com`; public MX records point to Zoho India.)
 - [x] Verify Zoho inbox access and receiving for `contact@byphixel.com`. (Signed-in Zoho Mail inbox is visible and shows received mail; outbound test remains a launch check until an approved recipient is provided.)
-- [ ] Send a controlled outbound Zoho test email and confirm delivery/reply for `contact@byphixel.com`.
+- [ ] Send a controlled outbound Zoho test email and confirm delivery/reply for `contact@byphixel.com`. (A self-test was submitted, but Zoho did not yet show the message in Sent or Inbox; retry after mailbox sync is available.)
 - [x] Connect GitHub and Vercel preview deployments. (The separate `shop-byphixel` Vercel project automatically built `phase0-preview-check` as a Ready Preview deployment; the storefront loaded at `https://shop-byphixel-git-phase0-preview-check-uixphukes-projects.vercel.app/`. Preview service credentials and catalog data remain to be configured.)
 
 ## Phase 1 — Foundation
