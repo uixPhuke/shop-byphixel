@@ -12,10 +12,11 @@
 - [x] Add the supplied `logo.webp` to the brand assets. (1080×500 WebP with alpha, aspect ratio preserved.)
 - [ ] Confirm the supplied logo's usage rights before public launch.
 - [ ] Create Supabase project and separate development/production environments. (The signed-in free organization has two unrelated projects; new byphixel projects need separate database credentials and a capacity/plan decision.)
-- [ ] Create Cloudinary product environment.
-- [ ] Create Redis/Upstash database. (The signed-in Personal team already uses its one free-tier database for `turfx-redis`; a separate byphixel database requires a plan/billing decision. Do not reuse the unrelated database.)
+- [ ] Create Cloudinary product environment. (The signed-in account's single test environment contains unrelated assets and has reached its one-environment plan limit; use a separate byphixel account or increase capacity before connecting product media.)
+- [x] Create Redis/Upstash database. (`byphixel-preview` was created on the free tier in GCP Tokyo in the alternate account; keep production Redis separate and do not store its credentials in Git.)
 - [x] Create Resend sending domain. (`byphixel.com` is verified and ready to send in the existing Resend account; preview and production API keys still need to be separated.)
-- [ ] Create and verify a Zoho Mail business inbox.
+- [x] Identify the Zoho Mail business inbox and verify domain routing. (Owner supplied `contact@byphixel.com`; public MX records point to Zoho India.)
+- [ ] Verify Zoho inbox access and send/receive for `contact@byphixel.com`.
 - [x] Connect GitHub and Vercel preview deployments. (The separate `shop-byphixel` Vercel project automatically built `phase0-preview-check` as a Ready Preview deployment; the storefront loaded at `https://shop-byphixel-git-phase0-preview-check-uixphukes-projects.vercel.app/`. Preview service credentials and catalog data remain to be configured.)
 
 ## Phase 1 — Foundation
