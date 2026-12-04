@@ -18,7 +18,7 @@
 - [x] Create Resend sending domain. (`byphixel.com` is verified and ready to send in the existing Resend account; preview and production API keys still need to be separated.)
 - [x] Identify the Zoho Mail business inbox and verify domain routing. (Owner supplied `contact@byphixel.com`; public MX records point to Zoho India.)
 - [x] Verify Zoho inbox access and receiving for `contact@byphixel.com`. (Signed-in Zoho Mail inbox is visible and shows received mail; outbound test remains a launch check until an approved recipient is provided.)
-- [ ] Send a controlled outbound Zoho test email and confirm delivery/reply for `contact@byphixel.com`. (A self-test was submitted, but Zoho did not yet show the message in Sent or Inbox; retry after mailbox sync is available.)
+- [ ] Send a controlled outbound Zoho test email and confirm delivery/reply for `contact@byphixel.com`. (Two self-test attempts did not appear in Sent or Inbox; outbound sending needs to be enabled or checked in Zoho Mail admin before this can be marked complete.)
 - [x] Connect GitHub and Vercel preview deployments. (The separate `shop-byphixel` Vercel project automatically built `phase0-preview-check` as a Ready Preview deployment; the storefront loaded at `https://shop-byphixel-git-phase0-preview-check-uixphukes-projects.vercel.app/`. Preview service credentials and catalog data remain to be configured.)
 
 ## Phase 1 — Foundation
